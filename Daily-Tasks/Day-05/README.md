@@ -1,26 +1,28 @@
-﻿# Day 5 — Payment Hierarchy and Git Workflows
+# Day 5 — Inheritance & Polymorphism + Branching & Merging
 
-## Payment hierarchy exercise
+This README records the **Daily Learning Tasks** from the Master Daily Plan. It tracks what the Day 5 exercises demonstrate and which Git activities remain incomplete or unverified. Payment exercise implementation details are documented separately in [Payment Hierarchy Practical Project](Payment-Hierarchy-Practical-Project/README.md).
 
-This standalone Java exercise models simulated payments. It does not contact a bank, card network, or payment provider and does not move money.
+## Java learning topics
 
-- `Payment` is an abstract base class that validates payer and amount values and declares payment type/details methods.
-- `Card`, `UPI`, and `Cash` extend `Payment`, override its abstract methods, and implement `Refundable`.
-- `Refundable` defines the simulated refund operation.
-- `PaymentService` declares `pay(Payment)` and the overloaded `pay(Payment, String)` method; `DemoPaymentService` implements both.
-- `Main` sends the concrete payment objects through `PaymentService`, demonstrating runtime dispatch and method overriding. It also calls the overloaded method and demonstrates a refund through the `Refundable` interface.
+| Planned topic | Status | Evidence |
+|---|---|---|
+| Inheritance and inheritance hierarchies | COMPLETE | Demonstrated by the Day 5 hands-on exercise; implementation guide: [Payment Hierarchy Practical Project](Payment-Hierarchy-Practical-Project/README.md). |
+| Abstract classes | COMPLETE | Demonstrated by the Day 5 hands-on exercise; implementation guide: [Payment Hierarchy Practical Project](Payment-Hierarchy-Practical-Project/README.md). |
+| Interfaces | COMPLETE | Demonstrated by the Day 5 hands-on exercise; implementation guide: [Payment Hierarchy Practical Project](Payment-Hierarchy-Practical-Project/README.md). |
+| Method overloading | COMPLETE | Demonstrated by the Day 5 hands-on exercise; implementation guide: [Payment Hierarchy Practical Project](Payment-Hierarchy-Practical-Project/README.md). |
+| Method overriding, including `@Override` and `super` | COMPLETE | Demonstrated by the Day 5 hands-on exercise; implementation guide: [Payment Hierarchy Practical Project](Payment-Hierarchy-Practical-Project/README.md). |
+| Runtime polymorphism | COMPLETE | Demonstrated by the Day 5 hands-on exercise; implementation guide: [Payment Hierarchy Practical Project](Payment-Hierarchy-Practical-Project/README.md). |
+| UML sketch deliverable | COMPLETE | Included in the separate practical project guide. |
 
-## Run and verify
+## Git learning activities
 
-Run these commands from `Daily-Tasks/Day-05` with a JDK installed:
-
-```powershell
-javac -Xlint:all -d out src\*.java
-java -cp out Main
-```
-
-The captured output from the latest run is in `Run-Output.txt`. The actual compiler and runtime results are recorded in `Verification-Results.md`.
-
-## Git exercises
-
-The Day 5 Git practice used separate branches for the payment demo. Branch A and Branch B made competing edits to `Main.java`; the conflict-practice branch merged them and recorded a conflict-resolution commit. The payment-B branch was also rebased onto Branch A; the repository reflog records the rebase start, continuation, and finish. These exercises are represented in the local branch and commit history and are separate from the Java payment demo.
+| Planned activity | Status | Evidence and remaining gap |
+|---|---|---|
+| Create and use separate branches | COMPLETE | Local branches `day-5-payment-a`, `day-5-payment-b`, and `day-5-conflict-practice` preserve the exercise history. |
+| Fast-forward merge | COMPLETE | Verified with `git merge --ff-only` in a temporary worktree; details are in [the audit report](Plan-vs-Implementation-Audit.md). |
+| Three-way merge and conflict resolution | COMPLETE | Local merge commit `5bd4756` records the conflict resolution. |
+| Rebase concept | COMPLETE | The reflog records an actual rebase of `day-5-payment-b` onto `master`. |
+| Pair participation | PARTIALLY COMPLETE | Separate-branch edits exist, but repository history cannot verify that two people participated. |
+| Rebase a second branch onto `main` | PARTIALLY COMPLETE | The reflog records a rebase onto `master`, not onto `main`. |
+| PR containing the resolved-conflict exercise | PARTIALLY COMPLETE | The conflict-resolution merge exists locally; the merged PEBT PR does not contain that merge. |
+| Planned commit label `day-5: inheritance-polymorphism` | PARTIALLY COMPLETE | Day 5 commits exist, but the specified commit label was not used. |
