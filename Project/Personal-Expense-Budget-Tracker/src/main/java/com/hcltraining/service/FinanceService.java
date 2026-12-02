@@ -24,6 +24,8 @@ import com.hcltraining.repository.InMemoryRepository;
 
 /** In-memory account and transaction operations for the console application. */
 public class FinanceService {
+    private static final BudgetAlertEvaluator BUDGET_ALERTS = new BudgetAlertEvaluator(List.of(
+            () -> BudgetThresholds.WARNING_PERCENT, () -> BudgetThresholds.LIMIT_PERCENT));
     // Generic repositories retain insertion order and provide direct ID lookup.
     private final InMemoryRepository<Account, Integer> accounts =
             new InMemoryRepository<>(Account::getId);
@@ -382,16 +384,7 @@ public class FinanceService {
         if (budget == null) {
             throw new IllegalArgumentException("No budget for " + category + " in " + month + ".");
         }
-        BigDecimal spent = getMonthlyCategoryTotal(category, month);
-        List<Integer> alerts = new ArrayList<>();
-        if (spent.compareTo(budget.getLimit().multiply(BigDecimal.valueOf(
-                BudgetThresholds.WARNING_PERCENT)).movePointLeft(2)) >= 0) {
-            alerts.add(BudgetThresholds.WARNING_PERCENT);
-        }
-        if (spent.compareTo(budget.getLimit()) >= 0) {
-            alerts.add(BudgetThresholds.LIMIT_PERCENT);
-        }
-        return List.copyOf(alerts);
+        return BUDGET_ALERTS.findTriggeredThresholds(budget, getMonthlyCategoryTotal(category, month));
     }
 
     private String normalizeCategory(String category) {

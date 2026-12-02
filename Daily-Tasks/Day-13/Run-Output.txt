@@ -1,0 +1,8 @@
+﻿javac -Xlint:all -d out FilterEngine.java
+Exit code: 0
+java -cp out FilterEngine
+REUSABLE SHOPPING BAG | USD 4.50
+DESK LAMP | USD 25.00
+USB CABLE | USD 12.00
+PASS: price boundary, categories, stock, empty input, transformation and default
+Exit code: 0

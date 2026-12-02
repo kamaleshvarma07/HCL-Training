@@ -1,3 +1,5 @@
+import com.hcltraining.service.AlertThresholdStrategy;
+
 public class LimitReachedThresholdStrategy implements AlertThresholdStrategy {
 
     @Override
