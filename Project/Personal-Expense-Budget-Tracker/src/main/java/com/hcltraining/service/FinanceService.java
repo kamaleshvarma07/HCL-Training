@@ -366,7 +366,7 @@ public class FinanceService {
                 .sorted(java.util.Comparator.comparing(Budget::getYear)
                         .thenComparing(Budget::getMonth)
                         .thenComparing(budget -> normalizeCategory(budget.getCategory())))
-                .toList();
+                .collect(java.util.stream.Collectors.toUnmodifiableList());
     }
 
     /** Expense totals for the requested month, sorted by normalized category name. */

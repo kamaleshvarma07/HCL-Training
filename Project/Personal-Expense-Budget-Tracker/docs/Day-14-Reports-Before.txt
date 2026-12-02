@@ -1,0 +1,13 @@
+﻿Enter your choice: Month (YYYY-MM): Food spent 8.00 / 10.00; alerts=[80]
+Enter your choice: Month (YYYY-MM): Food spent 10.00 / 10.00; alerts=[80, 100]
+2026-01 income=100.00 expenses=8.00 ###############
+2026-02 income=0 expenses=2.00 ####
+2026-12 income=30.00 expenses=11.00 ####################
+Category split for 2026-01
+  food 8.00 (100.00%) ####################
+Category split for 2026-02
+  transit 2.00 (100.00%) ####################
+Category split for 2026-12
+  food 10.00 (90.91%) ##################
+  transit 1.00 (9.09%) ##
+PASS: console recovery, account and transaction CRUD, balance, budget thresholds, recurrence, import, and insights

@@ -19,10 +19,9 @@ final class SpendingInsightsConsole {
             System.out.println("No transactions to report.");
             return;
         }
-        BigDecimal peak = BigDecimal.ZERO;
-        for (MonthlyTotals month : months.values()) {
-            peak = peak.max(month.expenses());
-        }
+        BigDecimal peak = months.values().stream()
+                .collect(java.util.stream.Collectors.reducing(BigDecimal.ZERO,
+                        MonthlyTotals::expenses, BigDecimal::max));
         System.out.println("Monthly trend (bars show expenses relative to the highest month)");
         for (var entry : months.entrySet()) {
             MonthlyTotals month = entry.getValue();

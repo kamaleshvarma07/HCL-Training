@@ -1,0 +1,14 @@
+﻿javac -Xlint:all -d out SalesAnalytics.java
+Exit code: 0
+java -cp out SalesAnalytics
+Paid revenue by category: {Electronics=3386.75, Home=13758.5, Stationery=5105.0}
+Top 3 paid customers: [Customer 003=509.5, Customer 012=496.5, Customer 019=468.5]
+Orders by status: paid=800, pending=200
+Average items per order: 2.922
+Products: Lamp, Mug, Notebook, Pen set, USB cable
+Paid revenue total: 22250.25
+Pipeline built; consuming it now
+Mapping order 1
+Checksum 5875831782923865742; sequential 51.431 ms; parallel 8.710 ms
+PASS: dataset, report reconciliation, partitions and equivalent mapping results
+Exit code: 0
