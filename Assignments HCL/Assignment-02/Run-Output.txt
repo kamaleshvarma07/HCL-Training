@@ -1,0 +1,59 @@
+﻿javac -Xlint:all -d out src/Student.java src/Assignment02.java src/Assignment02Test.java
+Exit code: 0
+java -cp out Assignment02
+Student performance report
+ID | Name | Marks | Grade
+1 | Avery | 95 | A+
+2 | Blake | 82 | A
+3 | Casey | 75 | B
+4 | Devon | 68 | C
+5 | Ellis | 50 | D
+6 | Finley | 49 | F
+7 | Gray | 35 | F
+8 | Harper | 100 | A+
+9 | Indigo | 0 | F
+10 | Jules | 74 | B
+
+Total students: 10
+Passed students: 7
+Failed students: 3
+Highest mark: 100
+Average mark: 62.80
+Search ID 5: 5 | Ellis | 50 | D
+Search ID 99: No student found
+Exit code: 0
+java -cp out Assignment02Test
+PASS: ten students
+PASS: seven passed
+PASS: three failed
+PASS: highest is 100
+PASS: average is 62.80
+PASS: existing ID
+PASS: missing ID
+PASS: safe missing display
+PASS: empty stats
+PASS: empty search
+PASS: empty report
+PASS: grade at 0
+PASS: grade at 49
+PASS: grade at 50
+PASS: grade at 59
+PASS: grade at 60
+PASS: grade at 69
+PASS: grade at 70
+PASS: grade at 79
+PASS: grade at 80
+PASS: grade at 89
+PASS: grade at 90
+PASS: grade at 100
+PASS: grade rejects -1
+PASS: grade rejects 101
+PASS: report and locale-stable average
+PASS: zero ID rejected
+PASS: negative ID rejected
+PASS: null name rejected
+PASS: blank name rejected
+PASS: negative marks rejected
+PASS: marks above 100 rejected
+PASS: 32 checks
+Exit code: 0

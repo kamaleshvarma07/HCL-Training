@@ -1,0 +1,42 @@
+﻿javac -Xlint:all -d out src/Student.java src/Assignment01.java src/Assignment01Test.java
+Exit code: 0
+java -cp out Assignment01
+All students
+1 | Avery | 95
+2 | Blake | 82
+3 | Casey | 75
+4 | Devon | 68
+5 | Ellis | 50
+6 | Finley | 49
+7 | Gray | 35
+8 | Harper | 100
+9 | Indigo | 0
+10 | Jules | 74
+
+Passed students
+1 | Avery | 95
+2 | Blake | 82
+3 | Casey | 75
+4 | Devon | 68
+5 | Ellis | 50
+8 | Harper | 100
+10 | Jules | 74
+Exit code: 0
+java -cp out Assignment01Test
+PASS: ten students
+PASS: seven passed
+PASS: 49 excluded
+PASS: 50 included
+PASS: 0 accepted
+PASS: 100 accepted
+PASS: display string
+PASS: consumer gets only passed rows in order
+PASS: empty collection prints no passed rows
+PASS: zero ID rejected
+PASS: negative ID rejected
+PASS: null name rejected
+PASS: blank name rejected
+PASS: negative marks rejected
+PASS: marks above 100 rejected
+PASS: 15 checks
+Exit code: 0
