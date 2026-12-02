@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Queue;
 import java.util.Set;
 import java.time.LocalDate;
@@ -234,11 +235,23 @@ public class FinanceService {
     }
 
     public Transaction getTransaction(int transactionId) {
-        Transaction transaction = transactionsById.findById(transactionId).orElse(null);
-        if (transaction == null) {
-            throw new IllegalArgumentException("Transaction not found: " + transactionId);
+        return findTransactionById(transactionId).orElseThrow(
+                () -> new IllegalArgumentException("Transaction not found: " + transactionId));
+    }
+
+    public Optional<Account> findAccountById(int accountId) {
+        return accounts.findById(requirePositiveId(accountId, "Account"));
+    }
+
+    public Optional<Transaction> findTransactionById(int transactionId) {
+        return transactionsById.findById(requirePositiveId(transactionId, "Transaction"));
+    }
+
+    private static int requirePositiveId(int id, String entity) {
+        if (id <= 0) {
+            throw new IllegalArgumentException(entity + " ID must be positive.");
         }
-        return transaction;
+        return id;
     }
 
     public List<Account> getAccounts() {
@@ -261,11 +274,8 @@ public class FinanceService {
     }
 
     private Account requireAccount(int accountId) {
-        Account account = accounts.findById(accountId).orElse(null);
-        if (account == null) {
-            throw new IllegalArgumentException("Account not found: " + accountId);
-        }
-        return account;
+        return findAccountById(accountId).orElseThrow(
+                () -> new IllegalArgumentException("Account not found: " + accountId));
     }
 
     private int indexOfTransaction(int transactionId) {
@@ -354,10 +364,11 @@ public class FinanceService {
 
     public Budget setMonthlyBudget(String category, BigDecimal limit, YearMonth month) {
         Objects.requireNonNull(month, "month");
-        Budget current = findBudget(normalizeCategory(category), month);
-        Budget budget = new Budget(current == null ? nextBudgetId++ : current.getId(),
+        int id = findBudget(normalizeCategory(category), month).map(Budget::getId).orElse(nextBudgetId);
+        Budget budget = new Budget(id,
                 category, limit, month.getMonthValue(), month.getYear());
         budgets.save(budget);
+        if (id == nextBudgetId) nextBudgetId++;
         return budget;
     }
 
@@ -380,10 +391,8 @@ public class FinanceService {
 
     /** Returns threshold percentages in strategy order (80 then 100) for this budget month. */
     public List<Integer> getTriggeredBudgetAlerts(String category, YearMonth month) {
-        Budget budget = findBudget(normalizeCategory(category), month);
-        if (budget == null) {
-            throw new IllegalArgumentException("No budget for " + category + " in " + month + ".");
-        }
+        Budget budget = findBudget(normalizeCategory(category), month).orElseThrow(
+                () -> new IllegalArgumentException("No budget for " + category + " in " + month + "."));
         return BUDGET_ALERTS.findTriggeredThresholds(budget, getMonthlyCategoryTotal(category, month));
     }
 
@@ -394,12 +403,12 @@ public class FinanceService {
         return category.trim().toLowerCase(Locale.ROOT);
     }
 
-    private Budget findBudget(String normalizedCategory, YearMonth month) {
+    private Optional<Budget> findBudget(String normalizedCategory, YearMonth month) {
         return budgets.findAll().stream()
                 .filter(budget -> budget.getYear() == month.getYear()
                         && budget.getMonth() == month.getMonthValue()
                         && normalizeCategory(budget.getCategory()).equals(normalizedCategory))
-                .findFirst().orElse(null);
+                .findFirst();
     }
 
     private static final class OccurrenceKey {

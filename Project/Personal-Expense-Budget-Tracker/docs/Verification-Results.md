@@ -20,3 +20,15 @@ Executed each harness explicitly with `java -cp "target/classes;target/test-clas
 ## Day 12 · Assessment 1
 
 [Build and harness output](Day-12-PEBT-Run.txt) records another clean package and all five harness exits as 0. The [scripted demo](Day-12-Demo-Output.txt) also passed. It checked invalid menu input, account creation, transaction CRUD, balance, 80% and 100% alerts, recurrence, CSV import and spending insights. The build recorded no compiler warnings. The demo did not submit an assessment or assign marks.
+
+## Day 13 · Functional Programming
+
+FilterEngine compiled with lint and ran successfully without warnings. The [PEBT build and five harnesses](Day-13-PEBT-Run.txt) exited 0. The budget harness exercised the new active Strategy path below 80%, at 80%, and at 100%.
+
+## Day 14 · Streams API
+
+The first SalesAnalytics run exited 1 because the selected customer had only pending orders. After changing the assertion to target a customer with paid orders, lint compilation and execution exited 0. [The build and five harnesses](Day-14-PEBT-Run.txt) passed. The [before](Day-14-Reports-Before.txt) and [after](Day-14-Reports-After.txt) captures matched line for line for the budget and insights reports.
+
+## Day 15 · Optional & Date/Time
+
+SubscriptionCalculator lint compilation and execution exited 0 without warnings. The [final Maven clean package and all six harnesses](Day-15-PEBT-Run.txt) exited 0 without compiler warnings. OptionalConsoleHarness covered lookup, invalid IDs, invalid dates, EOF, cancellation, and empty insights. ImportInsightsHarness repeated the atomic import, exact reports, and multi-rule checks. The [final console demo](Day-15-Demo-Output.txt) passed the complete checkpoint sequence.

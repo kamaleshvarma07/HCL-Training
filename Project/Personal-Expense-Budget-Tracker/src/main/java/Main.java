@@ -1,6 +1,7 @@
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.Optional;
 import java.util.Scanner;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -17,7 +18,6 @@ import com.hcltraining.service.FinanceService;
 public class Main {
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
         FinanceService finance = new FinanceService();
         // Seed accounts come from a validated classpath CSV; an invalid file cannot partially load.
         try (var seed = Main.class.getResourceAsStream("/seed-accounts.csv")) {
@@ -26,8 +26,15 @@ public class Main {
         } catch (IOException failure) {
             throw new IllegalStateException("Unable to load PEBT seed accounts.", failure);
         }
-        boolean running = true;
+        try (Scanner sc = new Scanner(System.in)) {
+            runMenu(sc, finance);
+        } catch (InputEnded end) {
+            System.out.println("Input cancelled. End of input. Exiting application...");
+        }
+    }
 
+    private static void runMenu(Scanner sc, FinanceService finance) {
+        boolean running = true;
         while (running) {
             System.out.println("\n===== PERSONAL EXPENSE & BUDGET TRACKER =====");
             System.out.println("1. Create Account");
@@ -40,14 +47,14 @@ public class Main {
             System.out.println("8. View Spending Insights");
             System.out.println("9. Exit");
 
-            String choiceText = prompt(sc, "Enter your choice: ");
-            if (choiceText == null) {
+            Optional<String> choiceText = prompt(sc, "Enter your choice: ");
+            if (choiceText.isEmpty()) {
                 System.out.println("End of input. Exiting application...");
                 break;
             }
             final int choice;
             try {
-                choice = Integer.parseInt(choiceText.trim());
+                choice = Integer.parseInt(choiceText.orElseThrow().trim());
             } catch (NumberFormatException invalidChoice) {
                 System.out.println("Invalid choice. Please enter a number.");
                 continue;
@@ -86,18 +93,13 @@ public class Main {
                     System.out.println("Invalid choice. Please try again.");
             }
         }
-        sc.close();
     }
 
     private static void createAccount(Scanner sc, FinanceService finance) {
         try {
-            String name = prompt(sc, "Account name: ");
-            String type = prompt(sc, "Account type: ");
+            String name = requireInput(sc, "Account name: ");
+            String type = requireInput(sc, "Account type: ");
             BigDecimal openingBalance = promptMoney(sc, "Opening balance: ");
-            if (name == null || type == null || openingBalance == null) {
-                System.out.println("Account creation cancelled; returning to menu.");
-                return;
-            }
             Account account = finance.createAccount(name, type, openingBalance);
             System.out.println("Created account " + account.getId() + " with opening balance "
                     + account.getBalance() + ".");
@@ -107,11 +109,8 @@ public class Main {
     }
 
     private static void manageTransactions(Scanner sc, FinanceService finance) {
-        String firstAction = prompt(sc,
+        String firstAction = requireInput(sc,
                 "Expense amount for account 1, or type 'manage' for transaction CRUD: ");
-        if (firstAction == null) {
-            return;
-        }
         if (!firstAction.trim().equalsIgnoreCase("manage")) {
             try {
                 BigDecimal amount = parseMoney(firstAction);
@@ -133,10 +132,7 @@ public class Main {
             System.out.println("3. Delete transaction");
             System.out.println("4. List transactions");
             System.out.println("5. Return to main menu");
-            String choiceText = prompt(sc, "Choose transaction action: ");
-            if (choiceText == null) {
-                return;
-            }
+            String choiceText = requireInput(sc, "Choose transaction action: ");
             final int action;
             try {
                 action = Integer.parseInt(choiceText.trim());
@@ -159,14 +155,10 @@ public class Main {
     private static void addTransaction(Scanner sc, FinanceService finance) {
         try {
             int accountId = promptInt(sc, "Account ID: ");
-            String type = prompt(sc, "Type (INCOME/EXPENSE): ");
+            String type = requireInput(sc, "Type (INCOME/EXPENSE): ");
             BigDecimal amount = promptMoney(sc, "Amount: ");
-            String category = prompt(sc, "Category: ");
-            String description = prompt(sc, "Description: ");
-            if (type == null || amount == null || category == null || description == null) {
-                System.out.println("Transaction cancelled; returning to transaction menu.");
-                return;
-            }
+            String category = requireInput(sc, "Category: ");
+            String description = requireInput(sc, "Description: ");
             Transaction transaction = finance.createAndAddTransaction(accountId, type,
                     category, amount, description);
             Account account = finance.getAccount(accountId);
@@ -181,14 +173,10 @@ public class Main {
         try {
             int transactionId = promptInt(sc, "Transaction ID to edit: ");
             Transaction current = finance.getTransaction(transactionId);
-            String type = prompt(sc, "New type (INCOME/EXPENSE): ");
+            String type = requireInput(sc, "New type (INCOME/EXPENSE): ");
             BigDecimal amount = promptMoney(sc, "New amount: ");
-            String category = prompt(sc, "New category: ");
-            String description = prompt(sc, "New description: ");
-            if (type == null || amount == null || category == null || description == null) {
-                System.out.println("Edit cancelled; returning to transaction menu.");
-                return;
-            }
+            String category = requireInput(sc, "New category: ");
+            String description = requireInput(sc, "New description: ");
             Transaction replacement = new Transaction(current.getId(), current.getAccountId(),
                     type, category, amount, current.getDate(), description);
             finance.editTransaction(transactionId, replacement);
@@ -238,17 +226,12 @@ public class Main {
     private static void manageRecurringTransactions(Scanner sc, FinanceService finance) {
         try {
             int accountId = promptInt(sc, "Account ID: ");
-            String type = prompt(sc, "Type (INCOME/EXPENSE): ");
+            String type = requireInput(sc, "Type (INCOME/EXPENSE): ");
             BigDecimal amount = promptMoney(sc, "Amount: ");
-            String category = prompt(sc, "Category: ");
+            String category = requireInput(sc, "Category: ");
             int day = promptInt(sc, "Day of month (1-31): ");
-            String startText = prompt(sc, "Start date (YYYY-MM-DD): ");
-            String description = prompt(sc, "Description: ");
-            if (type == null || amount == null || category == null || startText == null
-                    || description == null) {
-                System.out.println("Recurring rule cancelled.");
-                return;
-            }
+            String startText = requireInput(sc, "Start date (YYYY-MM-DD): ");
+            String description = requireInput(sc, "Description: ");
             RecurringRule rule = finance.addRecurringRule(accountId, type, category, amount,
                     day, LocalDate.parse(startText.trim()), description);
             System.out.println("Created recurring rule " + rule.getId() + ".");
@@ -262,13 +245,9 @@ public class Main {
 
     private static void setMonthlyBudget(Scanner sc, FinanceService finance) {
         try {
-            String category = prompt(sc, "Budget category: ");
+            String category = requireInput(sc, "Budget category: ");
             BigDecimal limit = promptMoney(sc, "Monthly limit: ");
-            String monthText = prompt(sc, "Month (YYYY-MM): ");
-            if (category == null || limit == null || monthText == null) {
-                System.out.println("Budget cancelled.");
-                return;
-            }
+            String monthText = requireInput(sc, "Month (YYYY-MM): ");
             Budget budget = finance.setMonthlyBudget(category, limit,
                     YearMonth.parse(monthText.trim()));
             System.out.println("Budget set: " + budget.getCategory() + " "+budget.getYear()+"-"
@@ -280,8 +259,7 @@ public class Main {
 
     private static void viewBudgetAlerts(Scanner sc, FinanceService finance) {
         try {
-            String monthText = prompt(sc, "Month (YYYY-MM): ");
-            if (monthText == null) return;
+            String monthText = requireInput(sc, "Month (YYYY-MM): ");
             YearMonth month = YearMonth.parse(monthText.trim());
             for (Budget budget : finance.getBudgets()) {
                 if (budget.getYear() == month.getYear() && budget.getMonth() == month.getMonthValue()) {
@@ -297,13 +275,13 @@ public class Main {
     }
 
     private static void importTransactionCsv(Scanner sc, FinanceService finance) {
-        String path = prompt(sc, "Transaction CSV path: ");
-        if (path == null || path.isBlank()) {
+        Optional<String> path = prompt(sc, "Transaction CSV path: ").filter(value -> !value.isBlank());
+        if (path.isEmpty()) {
             System.out.println("CSV import cancelled.");
             return;
         }
         try {
-            var file = java.nio.file.Path.of(path.trim());
+            var file = java.nio.file.Path.of(path.orElseThrow().trim());
             int imported = finance.importTransactions(java.nio.file.Files.newBufferedReader(file)).size();
             System.out.println("Imported " + imported + " transaction(s).");
         } catch (java.io.IOException | IllegalArgumentException failure) {
@@ -311,16 +289,17 @@ public class Main {
         }
     }
 
-    private static String prompt(Scanner sc, String label) {
+    private static Optional<String> prompt(Scanner sc, String label) {
         System.out.print(label);
-        return sc.hasNextLine() ? sc.nextLine() : null;
+        return sc.hasNextLine() ? Optional.of(sc.nextLine()) : Optional.empty();
+    }
+
+    private static String requireInput(Scanner sc, String label) {
+        return prompt(sc, label).orElseThrow(InputEnded::new);
     }
 
     private static int promptInt(Scanner sc, String label) {
-        String text = prompt(sc, label);
-        if (text == null) {
-            throw new IllegalArgumentException("No value entered.");
-        }
+        String text = requireInput(sc, label);
         try {
             return Integer.parseInt(text.trim());
         } catch (NumberFormatException cause) {
@@ -329,11 +308,11 @@ public class Main {
     }
 
     private static BigDecimal promptMoney(Scanner sc, String label) {
-        String text = prompt(sc, label);
-        if (text == null) {
-            return null;
-        }
-        return parseMoney(text);
+        return parseMoney(requireInput(sc, label));
+    }
+
+    private static final class InputEnded extends RuntimeException {
+        private static final long serialVersionUID = 1L;
     }
 
     private static BigDecimal parseMoney(String text) {
