@@ -21,12 +21,18 @@ public class Transaction extends BaseEntity {
         super(id);
         this.accountId = accountId;
         this.type = type;
+        if (category == null || category.isBlank()) {
+            throw new IllegalArgumentException("Transaction category is required.");
+        }
         this.category = category;
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidTransactionAmountException(
                     "Transaction amount must be greater than zero.");
         }
         this.amount = amount;
+        if (date == null) {
+            throw new IllegalArgumentException("Transaction date is required.");
+        }
         this.date = date;
         this.description = description;
     }

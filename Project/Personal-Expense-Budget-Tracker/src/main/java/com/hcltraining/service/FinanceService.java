@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Queue;
 import java.util.Set;
-import java.util.TreeMap;
 import java.time.LocalDate;
 import java.time.YearMonth;
 
@@ -107,6 +106,51 @@ public class FinanceService {
         processPendingTransactions();
     }
 
+    /** Validates a batch against a temporary ledger before changing live state. */
+    public List<Transaction> importTransactions(Reader source) throws IOException {
+        TransactionCsv.Batch batch = TransactionCsv.read(source);
+        List<Transaction> candidateLedger = new ArrayList<>(transactions);
+        List<Transaction> imported = new ArrayList<>();
+        Map<Integer, BigDecimal> balances = new java.util.LinkedHashMap<>();
+        List<String> errors = new ArrayList<>(batch.errors());
+        int candidateId = nextTransactionId;
+        for (TransactionCsv.Row row : batch.rows()) {
+            try {
+                Account account = requireAccount(row.accountId());
+                requireSupportedType(row.type());
+                candidateId = availableTransactionId(candidateId);
+                Transaction transaction = new Transaction(candidateId, row.accountId(), row.type(),
+                        row.category(), row.amount(), row.date(), row.description());
+                candidateLedger.add(transaction);
+                try {
+                    balances.put(row.accountId(), calculateBalance(account, candidateLedger));
+                } catch (InsufficientFundsException failure) {
+                    candidateLedger.removeLast();
+                    throw failure;
+                }
+                imported.add(transaction);
+                candidateId++;
+            } catch (InsufficientFundsException | IllegalArgumentException failure) {
+                errors.add(TransactionCsv.error(row.line(), failure.getMessage()));
+            }
+        }
+        if (!errors.isEmpty()) {
+            throw new IOException(String.join(System.lineSeparator(), errors));
+        }
+        for (Transaction transaction : imported) {
+            storeTransaction(transaction);
+        }
+        balances.forEach((id, balance) -> requireAccount(id).updateBalanceFromLedger(balance));
+        nextTransactionId = candidateId;
+        return List.copyOf(imported);
+    }
+
+    private void storeTransaction(Transaction transaction) {
+        transactions.add(transaction);
+        transactionsById.save(transaction);
+        transactionIds.add(transaction.getId());
+    }
+
     /** Queues a validated transaction; queued requests are applied in FIFO order. */
     public void enqueueTransaction(Transaction transaction) {
         Objects.requireNonNull(transaction, "transaction");
@@ -142,9 +186,7 @@ public class FinanceService {
 
             pendingTransactions.remove();
             pendingTransactionIds.remove(next.getId());
-            transactions.add(next);
-            transactionsById.save(next);
-            transactionIds.add(next.getId());
+            storeTransaction(next);
             account.updateBalanceFromLedger(balance);
         }
     }
@@ -206,7 +248,10 @@ public class FinanceService {
     }
 
     private int nextTransactionId() {
-        int candidate = nextTransactionId;
+        return availableTransactionId(nextTransactionId);
+    }
+
+    private int availableTransactionId(int candidate) {
         while (transactionIds.contains(candidate) || pendingTransactionIds.contains(candidate)) {
             candidate++;
         }
@@ -266,6 +311,7 @@ public class FinanceService {
         RecurringRule rule = new RecurringRule(nextRecurringRuleId, accountId, type, category,
                 amount, dayOfMonth, startsOn, description);
         recurringRules.save(rule);
+        nextRecurringRuleId++;
         return rule;
     }
 
@@ -323,16 +369,7 @@ public class FinanceService {
 
     /** Expense totals for the requested month, sorted by normalized category name. */
     public Map<String, BigDecimal> getMonthlyCategoryTotals(YearMonth month) {
-        Objects.requireNonNull(month, "month");
-        Map<String, BigDecimal> totals = new TreeMap<>();
-        for (Transaction transaction : transactions) {
-            if (transaction.getType().equalsIgnoreCase("EXPENSE")
-                    && YearMonth.from(transaction.getDate()).equals(month)) {
-                String category = normalizeCategory(transaction.getCategory());
-                totals.merge(category, transaction.getAmount(), BigDecimal::add);
-            }
-        }
-        return java.util.Collections.unmodifiableMap(totals);
+        return SpendingInsights.categoryTotals(transactions, Objects.requireNonNull(month, "month"));
     }
 
     public BigDecimal getMonthlyCategoryTotal(String category, YearMonth month) {

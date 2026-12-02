@@ -73,10 +73,10 @@ public class Main {
                     viewBudgetAlerts(sc, finance);
                     break;
                 case 7:
-                    System.out.println("Import CSV selected.");
+                    importTransactionCsv(sc, finance);
                     break;
                 case 8:
-                    System.out.println("View Spending Insights selected.");
+                    SpendingInsightsConsole.show(finance.getTransactions());
                     break;
                 case 9:
                     System.out.println("Exiting application...");
@@ -190,7 +190,7 @@ public class Main {
                 return;
             }
             Transaction replacement = new Transaction(current.getId(), current.getAccountId(),
-                    type, category, amount, LocalDate.now(), description);
+                    type, category, amount, current.getDate(), description);
             finance.editTransaction(transactionId, replacement);
             System.out.println("Edited transaction " + transactionId + ". Running balance: "
                     + finance.getAccount(current.getAccountId()).getBalance());
@@ -293,6 +293,21 @@ public class Main {
             }
         } catch (java.time.DateTimeException | IllegalArgumentException failure) {
             System.out.println(failure.getMessage());
+        }
+    }
+
+    private static void importTransactionCsv(Scanner sc, FinanceService finance) {
+        String path = prompt(sc, "Transaction CSV path: ");
+        if (path == null || path.isBlank()) {
+            System.out.println("CSV import cancelled.");
+            return;
+        }
+        try {
+            var file = java.nio.file.Path.of(path.trim());
+            int imported = finance.importTransactions(java.nio.file.Files.newBufferedReader(file)).size();
+            System.out.println("Imported " + imported + " transaction(s).");
+        } catch (java.io.IOException | IllegalArgumentException failure) {
+            System.out.println("CSV import rejected. " + failure.getMessage());
         }
     }
 

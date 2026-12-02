@@ -135,7 +135,8 @@ This is an example of the intended full web workflow; it does not claim that thi
 - Custom exceptions for invalid transaction amounts and insufficient funds, alongside argument validation.
 - In-memory storage; application state is not persisted across restarts.
 - Account creation with opening balances, transaction add/edit/delete, running balances, recurring rules and due processing, monthly category budgets, and 80%/100% threshold evaluation are implemented in the console application.
-- CSV import, CSV export, authentication/authorization, shared household membership, dashboard charts, and a React/Spring web workflow are not implemented. The CSV and insights menu choices currently display selection messages only.
+- Transaction CSV import and text-based monthly trends and category charts are available under options 7 and 8. The [CSV schema and sample](docs/Transaction-Csv.md) describe both options.
+- CSV export, authentication and authorization, shared household membership, graphical dashboard charts, and the React/Spring web workflow remain planned.
 
 ### Planned full-system features
 
