@@ -10,21 +10,23 @@ An immutable record validates the same fixture. Separate pipelines compute the p
 
 Grades are exercise assumptions: 90–100 A+, 80–89 A, 70–79 B, 60–69 C, 50–59 D, and 0–49 F. The independent fixture calculation gave 628 total points, seven passes, a maximum of 100 and a mean of 62.80.
 
-## Files and execution
+## Build and run
 
-- `src/Student.java` contains the model and fictional fixture.
-- `src/Assignment02.java` contains the exercise and runnable demonstration.
-- `src/Assignment02Test.java` contains explicit checks that throw AssertionError on failure.
-
-From this directory, run with Java 21:
+Use JDK 21 and Maven. Open this assignment directory and run:
 
 ```powershell
-New-Item -ItemType Directory -Force out | Out-Null
-javac -Xlint:all -d out src/Student.java src/Assignment02.java src/Assignment02Test.java
-java -cp out Assignment02
-java -cp out Assignment02Test
+mvn clean compile
+mvn test
+mvn package
+java -jar target/assignment-02-1.0.0.jar
 ```
 
-Compilation emitted no warnings. The compiler, demo, and test program each exited 0. All 32 checks passed. They cover statistics, lookup, empty input, all grade boundaries, invalid grades and records, and report content under a German default locale. See the [actual output](Run-Output.txt).
+- `pom.xml` defines this standalone build. The compiler targets Java 21 and uses UTF-8. Surefire runs the test-scoped JUnit Jupiter suite, and the JAR plugin sets the manifest entry point.
+- `src/main/java/com/hcltraining/assignment2/` contains `Student.java` and the runnable `Assignment02.java`.
+- `src/test/java/com/hcltraining/assignment2/` contains `Assignment02Test.java`.
+- `target/` contains generated output, including the JAR and Surefire reports under `target/surefire-reports/`.
+
+Surefire ran 21 JUnit test invocations with zero failures, errors, or skips. These came from 10 test methods, including one parameterized method with 12 grade-boundary cases. The suite preserves all 32 checks from the original harness. See the [captured Maven, Surefire, and JAR output](Run-Output.txt).
+
 
 Student details, if required by the instructor: [complete before submission]. Personal reflection: pending student completion.
