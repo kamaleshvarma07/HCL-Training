@@ -1,0 +1,54 @@
+﻿mvn -B -f Project/Personal-Expense-Budget-Tracker/pom.xml clean package
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ----------< com.hcltraining:personal-expense-budget-tracker >-----------
+[INFO] Building personal-expense-budget-tracker 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ personal-expense-budget-tracker ---
+[INFO] Deleting [PEBT project]\target
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ personal-expense-budget-tracker ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ personal-expense-budget-tracker ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 25 source files with javac [debug target 21] to target\classes
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ personal-expense-budget-tracker ---
+[INFO] skip non existing resourceDirectory [PEBT project]\src\test\resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ personal-expense-budget-tracker ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug target 21] to target\test-classes
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ personal-expense-budget-tracker ---
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ personal-expense-budget-tracker ---
+[INFO] Building jar: [PEBT project]\target\personal-expense-budget-tracker-1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.330 s
+[INFO] Finished at: 2026-12-03T00:59:54+05:30
+[INFO] ------------------------------------------------------------------------
+Exit code: 0
+java -cp "target/classes;target/test-classes" BusinessRulesHarness
+PASS: invalid amounts, insufficient funds, and menu recovery
+Exit code: 0
+java -cp "target/classes;target/test-classes" CollectionsIntegrationHarness
+PASS: FR1 account creation, FR2 transaction CRUD, FR3 balances, IDs, and menu recovery
+Exit code: 0
+java -cp "target/classes;target/test-classes" Day8BudgetIntegrationHarness
+PASS: recurring occurrences, month-end dates, monthly category totals, and exact 80%/100% alerts
+Exit code: 0
+java -cp "target/classes;target/test-classes" GenericsRepositoryHarness
+PASS: generic CRUD operations
+PASS: valid CSV seeds loaded
+PASS: invalid CSV rejected without partial data
+Exit code: 0
+java -cp "target/classes;target/test-classes" ImportInsightsHarness
+PASS: atomic FR7 import, BigDecimal FR8 reports, and multiple recurring rule IDs
+Exit code: 0
+PASS: before and after budget and spending report output matched line for line

@@ -1,8 +1,11 @@
+package com.hcltraining.service;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
 import com.hcltraining.model.Budget;
 
+@FunctionalInterface
 public interface AlertThresholdStrategy {
 
     int getThresholdPercent();

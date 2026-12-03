@@ -1,0 +1,28 @@
+﻿javac -Xlint:all -d out MemoryLab.java (exit 0)
+java -Xss256k -cp out MemoryLab stack
+Exit code: 0
+StackOverflowError at depth 2949
+java -Xss1m -cp out MemoryLab stack
+Exit code: 0
+StackOverflowError at depth 22560
+java -Xmx64m -cp out MemoryLab heap
+Exit code: 0
+java.lang.OutOfMemoryError: Java heap space after 31 retained 1 MiB arrays
+java -Xmx128m -cp out MemoryLab strings
+Exit code: 0
+8000 characters; += 26.129 ms; StringBuilder 1.512 ms
+java -Xmx32m -Xlog:gc -cp out MemoryLab gc
+Exit code: 0
+[0.026s][info][gc] Using G1
+[0.123s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 15M->0M(32M) 2.558ms
+[0.131s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 18M->0M(32M) 2.139ms
+[0.138s][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 18M->0M(32M) 1.663ms
+[0.144s][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 18M->0M(32M) 1.694ms
+[0.151s][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 18M->0M(32M) 1.721ms
+[0.157s][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 18M->0M(32M) 1.932ms
+[0.163s][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 18M->0M(32M) 2.434ms
+Finished bounded allocation of 128 MiB in short-lived arrays
+java -Xmx32m -cp out MemoryLab integers
+Exit code: 0
+42: == true, equals true
+1000: == false, equals true

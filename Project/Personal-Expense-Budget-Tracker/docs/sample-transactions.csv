@@ -1,0 +1,4 @@
+accountId,type,category,amount,date,description
+1,INCOME,Salary,100.00,2026-01-01,Sample income
+1,EXPENSE,Food,8.00,2026-01-02,"Lunch, sample"
+1,EXPENSE,Transit,2.00,2026-02-01,Bus fare

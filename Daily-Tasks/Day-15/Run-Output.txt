@@ -1,0 +1,10 @@
+﻿javac -Xlint:all -d out SubscriptionCalculator.java
+Exit code: 0
+java -cp out SubscriptionCalculator
+No subscription with ID missing
+Rejected invalid non-leap date.
+Monthly term P1M | Result[expiry=2026-02-28, graceEnd=2026-03-03, remainingDays=27, status=ACTIVE]
+IST 01 Jan 2026 01:00 IST | UTC 31 Dec 2025 19:30 UTC
+Elapsed duration: PT24H
+PASS: Optional, date boundaries, invalid dates and time zone conversion
+Exit code: 0
