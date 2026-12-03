@@ -1,0 +1,11 @@
+﻿javac -Xlint:all -d out src/*.java (exit 0)
+java -cp out StudentReview (exit 0)
+PASS: detached roster snapshot
+PASS: lookup and trimmed name
+PASS: ID equality and consistent hash
+PASS: invalid ID
+PASS: blank name
+PASS: null student
+PASS: duplicate student
+PASS: missing ID
+PASS: immutable roster
