@@ -10,21 +10,23 @@ An immutable record validates ID, name, and marks. A List holds ten fictional st
 
 The functional interfaces are called through test(), apply(), and accept().
 
-## Files and execution
+## Build and run
 
-- `src/Student.java` contains the model and fictional fixture.
-- `src/Assignment01.java` contains the exercise and runnable demonstration.
-- `src/Assignment01Test.java` contains explicit checks that throw AssertionError on failure.
-
-From this directory, run with Java 21:
+Use JDK 21 and Maven. Open this assignment directory and run:
 
 ```powershell
-New-Item -ItemType Directory -Force out | Out-Null
-javac -Xlint:all -d out src/Student.java src/Assignment01.java src/Assignment01Test.java
-java -cp out Assignment01
-java -cp out Assignment01Test
+mvn clean compile
+mvn test
+mvn package
+java -jar target/assignment-01-1.0.0.jar
 ```
 
-Compilation emitted no warnings. The compiler, demo, and test program each exited 0. All 15 checks passed. They cover the fixture, display, captured consumer output, empty input, inclusive boundary, and invalid records. See the [actual output](Run-Output.txt).
+- `pom.xml` defines this standalone build. The compiler targets Java 21 and uses UTF-8. Surefire runs the test-scoped JUnit Jupiter suite, and the JAR plugin sets the manifest entry point.
+- `src/main/java/com/hcltraining/assignment1/` contains `Student.java` and the runnable `Assignment01.java`.
+- `src/test/java/com/hcltraining/assignment1/` contains `Assignment01Test.java`.
+- `target/` contains generated output, including the JAR and Surefire reports under `target/surefire-reports/`.
+
+Surefire ran 9 JUnit tests with zero failures, errors, or skips. The suite preserves all 15 checks from the original harness. See the [captured Maven, Surefire, and JAR output](Run-Output.txt).
+
 
 Student details, if required by the instructor: [complete before submission]. Personal reflection: pending student completion.
