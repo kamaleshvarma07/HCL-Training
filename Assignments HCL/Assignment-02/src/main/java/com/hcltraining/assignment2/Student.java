@@ -1,3 +1,5 @@
+package com.hcltraining.assignment2;
+
 public record Student(int studentId, String name, int marks) {
     public Student {
         if (studentId <= 0) {
