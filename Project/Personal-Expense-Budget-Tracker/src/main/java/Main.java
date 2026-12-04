@@ -114,7 +114,7 @@ public class Main {
         if (!firstAction.trim().equalsIgnoreCase("manage")) {
             try {
                 BigDecimal amount = parseMoney(firstAction);
-                Transaction transaction = finance.createAndAddTransaction(1, "EXPENSE",
+                finance.createAndAddTransaction(1, "EXPENSE",
                         "General", amount, "Menu expense");
                 System.out.println("Simulated expense recorded. Remaining balance: "
                         + finance.getAccount(1).getBalance());
