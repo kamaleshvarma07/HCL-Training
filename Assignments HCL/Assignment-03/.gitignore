@@ -1,0 +1,5 @@
+*.class
+/target/
+/out/
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
