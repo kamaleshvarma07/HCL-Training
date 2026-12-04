@@ -1,0 +1,224 @@
+Actual command transcript. Temporary absolute paths replaced with <temporary workspace>. Trailing whitespace trimmed.
+
+> git init -b main .
+Initialized empty Git repository in <temporary workspace>/demo/.git/
+Exit code: 0
+> git config user.name "Student Records Demo"
+Exit code: 0
+> git config user.email demo@example.invalid
+Exit code: 0
+> git config commit.gpgsign false
+Exit code: 0
+> git config core.autocrlf false
+Exit code: 0
+> git config merge.conflictStyle merge
+Exit code: 0
+> git add README.md .gitignore src
+Exit code: 0
+> git diff --cached --stat
+ .gitignore       |  5 +++++
+ README.md        | 12 ++++++++++++
+ src/Main.java    | 21 +++++++++++++++++++++
+ src/Student.java |  1 +
+ 4 files changed, 39 insertions(+)
+Exit code: 0
+> git commit -m "Create student records listing application"
+[main (root-commit) 5362db6] Create student records listing application
+ 4 files changed, 39 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 src/Main.java
+ create mode 100644 src/Student.java
+Exit code: 0
+> git switch -c feature/student-search
+Switched to a new branch 'feature/student-search'
+Exit code: 0
+> git add src/Main.java
+Exit code: 0
+> git commit -m "Add student search by ID"
+[feature/student-search e8e6bf5] Add student search by ID
+ 1 file changed, 17 insertions(+)
+Exit code: 0
+> git switch main
+Switched to branch 'main'
+Exit code: 0
+> git merge --no-ff feature/student-search -m "Merge student ID search"
+Merge made by the 'ort' strategy.
+ src/Main.java | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+Exit code: 0
+> git branch --merged main
+  feature/student-search
+* main
+Exit code: 0
+> git switch -c conflict/roster-heading
+Switched to a new branch 'conflict/roster-heading'
+Exit code: 0
+> git commit -am "Label the listing as a student roster"
+[conflict/roster-heading b91132b] Label the listing as a student roster
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Exit code: 0
+> git switch -c conflict/report-heading main
+Switched to a new branch 'conflict/report-heading'
+Exit code: 0
+> git commit -am "Label the listing as a marks report"
+[conflict/report-heading c801ce7] Label the listing as a marks report
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Exit code: 0
+> git switch conflict/roster-heading
+Switched to branch 'conflict/roster-heading'
+Exit code: 0
+> git merge --no-ff conflict/report-heading
+Auto-merging src/Main.java
+CONFLICT (content): Merge conflict in src/Main.java
+Automatic merge failed; fix conflicts and then commit the result.
+Exit code: 1
+> git status --short
+UU src/Main.java
+Exit code: 0
+> Get-Content src/Main.java
+import java.util.List;
+import java.util.Optional;
+
+public class Main {
+<<<<<<< HEAD
+    private static final String TITLE = "Student Roster";
+=======
+    private static final String TITLE = "Student Marks Report";
+>>>>>>> conflict/report-heading
+
+    public static void main(String[] args) {
+        List<Student> students = List.of(
+                new Student(101, "Avery", 86),
+                new Student(102, "Blake", 72),
+                new Student(103, "Casey", 49));
+
+        System.out.println(TITLE);
+        for (Student student : students) {
+            System.out.println(formatStudent(student));
+        }
+        printSearch(students, 102);
+        printSearch(students, 999);
+    }
+
+    private static void printSearch(List<Student> students, int id) {
+        String result = findById(students, id).map(Main::formatStudent).orElse("No student found");
+        System.out.println("Search " + id + ": " + result);
+    }
+
+    private static Optional<Student> findById(List<Student> students, int id) {
+        for (Student student : students) {
+            if (student.id() == id) {
+                return Optional.of(student);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static String formatStudent(Student student) {
+        return student.id() + " | " + student.name() + " | " + student.marks();
+    }
+}
+> git add src/Main.java
+Exit code: 0
+> git diff --cached --check
+Exit code: 0
+> git commit -m "Resolve roster and marks report heading conflict"
+[conflict/roster-heading 4098526] Resolve roster and marks report heading conflict
+Exit code: 0
+> git rev-list --parents -1 HEAD
+4098526d93f2932ff5e0e26c90491563c90e1d73 b91132ba942bee598aee7ef744177403a6b3964f c801ce730bbe317bcb7fddc849e0be0e447a044a
+Exit code: 0
+> git switch main
+Switched to branch 'main'
+Exit code: 0
+> git init --bare -b main ../remote.git
+Initialized empty Git repository in <temporary workspace>/remote.git/
+Exit code: 0
+> git remote add origin ../remote.git
+Exit code: 0
+> git remote -v
+origin	../remote.git (fetch)
+origin	../remote.git (push)
+Exit code: 0
+> git push -u origin main
+To ../remote.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+Exit code: 0
+> git clone ../remote.git ../reader
+Cloning into '../reader'...
+done.
+Exit code: 0
+> git rev-parse HEAD
+462b0f0fb4607d86f299205f464d37baa5ecb05d
+Exit code: 0
+> git merge --ff-only conflict/roster-heading
+Updating 462b0f0..4098526
+Fast-forward
+ src/Main.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Exit code: 0
+> git push origin main
+To ../remote.git
+   462b0f0..4098526  main -> main
+Exit code: 0
+> git pull --ff-only
+From <temporary workspace>/demo/../remote
+   462b0f0..4098526  main       -> origin/main
+Updating 462b0f0..4098526
+Fast-forward
+ src/Main.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Exit code: 0
+> git rev-parse HEAD
+4098526d93f2932ff5e0e26c90491563c90e1d73
+Exit code: 0
+> javac --release 21 -d out src/Student.java src/Main.java
+Exit code: 0
+> java -cp out Main
+Student Roster and Marks
+101 | Avery | 86
+102 | Blake | 72
+103 | Casey | 49
+Search 102: 102 | Blake | 72
+Search 999: No student found
+Exit code: 0
+> git check-ignore -v out/Main.class target/student-records.jar src/Student.class
+.gitignore:3:/out/	out/Main.class
+.gitignore:2:/target/	target/student-records.jar
+.gitignore:1:*.class	src/Student.class
+Exit code: 0
+> git status --short
+Exit code: 0
+> git branch -avv
+  conflict/report-heading c801ce7 Label the listing as a marks report
+  conflict/roster-heading 4098526 Resolve roster and marks report heading conflict
+  feature/student-search  e8e6bf5 Add student search by ID
+* main                    4098526 [origin/main] Resolve roster and marks report heading conflict
+  remotes/origin/main     4098526 Resolve roster and marks report heading conflict
+Exit code: 0
+> git log --graph --oneline --decorate --all
+*   4098526 (HEAD -> main, origin/main, conflict/roster-heading) Resolve roster and marks report heading conflict
+|\
+| * c801ce7 (conflict/report-heading) Label the listing as a marks report
+* | b91132b Label the listing as a student roster
+|/
+*   462b0f0 Merge student ID search
+|\
+| * e8e6bf5 (feature/student-search) Add student search by ID
+|/
+* 5362db6 Create student records listing application
+Exit code: 0
+> git bundle create ../Student-Records.bundle --branches
+Exit code: 0
+> git bundle verify ../Student-Records.bundle
+The bundle contains these 4 refs:
+c801ce730bbe317bcb7fddc849e0be0e447a044a refs/heads/conflict/report-heading
+4098526d93f2932ff5e0e26c90491563c90e1d73 refs/heads/conflict/roster-heading
+e8e6bf584f095f89ba6a1c41c0dc65bcc4f1fd2c refs/heads/feature/student-search
+4098526d93f2932ff5e0e26c90491563c90e1d73 refs/heads/main
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+../Student-Records.bundle is okay
+Exit code: 0
