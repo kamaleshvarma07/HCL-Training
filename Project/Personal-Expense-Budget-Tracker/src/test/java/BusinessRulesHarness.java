@@ -4,7 +4,6 @@ import java.io.PrintStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
-import java.util.Scanner;
 
 import com.hcltraining.exception.InsufficientFundsException;
 import com.hcltraining.exception.InvalidTransactionAmountException;
