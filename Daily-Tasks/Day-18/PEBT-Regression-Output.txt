@@ -1,0 +1,65 @@
+﻿Day 16 and 17 regression verification
+javac 21.0.12.1
+PASS: Java 21 compiled both earlier labs
+
+PriceAggregator
+Sequential (4521 ms)
+  North: 120.00
+  Central: unavailable
+  South: 95.50
+  Lowest price: 95.50
+ExecutorService + Callable (2021 ms)
+  North: 120.00
+  Central: unavailable
+  South: 95.50
+  Lowest price: 95.50
+CompletableFuture.allOf (2014 ms)
+  North: 120.00
+  Central: unavailable
+  South: 95.50
+  Lowest price: 95.50
+
+ModernJavaLab
+Circle area: 12.57
+Rectangle area: 12.00
+Triangle area: 12.00
+Subject: Your invoice
+
+Hello Asha,
+Your invoice total is 95.50.
+Thank you.
+
+Caught expected UnsupportedOperationException
+Caught expected IllegalArgumentException (Customer name is required.)
+Caught expected IllegalArgumentException (Dimensions must be finite and positive.)
+Caught expected IllegalArgumentException (Dimensions must be finite and positive.)
+Caught expected IllegalArgumentException (Dimensions must be finite and positive.)
+Caught expected IllegalArgumentException (Dimensions must be finite and positive.)
+
+PASS: Java 21 compiled PEBT application and harness sources
+
+AsyncSpendingInsightsHarness
+PASS: independent tasks, one ledger snapshot, both results required, and exact synchronous parity for months, categories, and income-only months
+PASS: monthly and category calculations overlap on two worker threads
+PASS: empty ledger with a real executor
+PASS: category failure retains the cause and console reports it without partial charts
+
+BusinessRulesHarness
+PASS: invalid amounts, insufficient funds, and menu recovery
+
+CollectionsIntegrationHarness
+PASS: FR1 account creation, FR2 transaction CRUD, FR3 balances, IDs, and menu recovery
+
+Day8BudgetIntegrationHarness
+PASS: recurring occurrences, month-end dates, monthly category totals, and exact 80%/100% alerts
+
+GenericsRepositoryHarness
+PASS: generic CRUD operations
+PASS: valid CSV seeds loaded
+PASS: invalid CSV rejected without partial data
+
+ImportInsightsHarness
+PASS: atomic FR7 import, BigDecimal FR8 reports, and multiple recurring rule IDs
+
+OptionalConsoleHarness
+PASS: Optional lookup, missing/invalid IDs, EOF, cancellation, date recovery, and empty charts

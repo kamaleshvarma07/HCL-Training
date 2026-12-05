@@ -1,0 +1,7 @@
+﻿Command: python Daily-Tasks/Day-18/verify_design.py
+Python 3.13.1
+
+PASS: 3NF decomposition reconstructs all three 1NF rows with exact fees
+PASS: empty worksheet and zero, partial and full payments
+PASS: duplicate keys, conflicting student data, invalid fees and orphan sections detected
+PASS: 10 catalog entities plus membership, all 14 edges, optional rule and composite keys
