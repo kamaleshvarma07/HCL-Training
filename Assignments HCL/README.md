@@ -5,6 +5,7 @@ Java 21 exercises covering functional interfaces, modern Java, and Git collabora
 - [Assignment 1 — Student Functional Interfaces](Assignment-01/README.md)
 - [Assignment 2 — Modern Java (8–21)](Assignment-02/README.md)
 - [Assignment 3 — Git Fundamentals and Collaboration](Assignment-03/README.md)
+- [Assignment 4 — Maven, IDE, and Debugging](Assignment-04/README.md)
 
 Assignments 1 and 2 use Maven and JUnit 5. Assignment 3 uses the JDK directly and includes a Git bundle and terminal evidence.
 

@@ -1,0 +1,45 @@
+> jdb -sourcepath src/main/java -classpath target/classes com.hcltraining.assignment4.AverageBugDemo
+Initializing jdb ...
+> stop at com.hcltraining.assignment4.AverageBugDemo:23
+Deferring breakpoint com.hcltraining.assignment4.AverageBugDemo:23.
+It will be set after the class is loaded.
+> run
+run com.hcltraining.assignment4.AverageBugDemo
+Set uncaught java.lang.Throwable
+Set deferred uncaught java.lang.Throwable
+> 
+VM Started: Set deferred breakpoint com.hcltraining.assignment4.AverageBugDemo:23
+
+Breakpoint hit: "thread=main", com.hcltraining.assignment4.AverageBugDemo.main(), line=23 bci=112
+23            double incorrectAverage = (double) totalMarks / passingCount;
+
+main[1] locals
+Method arguments:
+args = instance of java.lang.String[0] (id=535)
+Local variables:
+students = instance of java.util.ImmutableCollections$ListN(id=536)
+analyzer = instance of com.hcltraining.assignment4.MarksAnalyzer(id=537)
+totalMarks = 180
+studentCount = 3
+passingCount = 2
+main[1] next
+> 
+Step completed: "thread=main", com.hcltraining.assignment4.AverageBugDemo.main(), line=24 bci=120
+24            double correctedAverage = analyzer.averageMarks(students).orElseThrow();
+
+main[1] locals
+Method arguments:
+args = instance of java.lang.String[0] (id=535)
+Local variables:
+students = instance of java.util.ImmutableCollections$ListN(id=536)
+analyzer = instance of com.hcltraining.assignment4.MarksAnalyzer(id=537)
+totalMarks = 180
+studentCount = 3
+passingCount = 2
+incorrectAverage = 90.0
+main[1] cont
+> Expected average (180 / 3): 60.00
+Observed faulty average (180 / 2): 90.00
+Observed corrected average: 60.00
+
+The application exited
