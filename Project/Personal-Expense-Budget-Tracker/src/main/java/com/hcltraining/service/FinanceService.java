@@ -411,29 +411,7 @@ public class FinanceService {
                 .findFirst();
     }
 
-    private static final class OccurrenceKey {
-        private final int ruleId;
-        private final LocalDate date;
-        private OccurrenceKey(int ruleId, LocalDate date) {
-            this.ruleId = ruleId;
-            this.date = date;
-        }
-        @Override public boolean equals(Object other) {
-            return other instanceof OccurrenceKey key && ruleId == key.ruleId && date.equals(key.date);
-        }
-        @Override public int hashCode() { return Objects.hash(ruleId, date); }
-    }
-    private static final class DueOccurrence {
-        private final RecurringRule rule;
-        private final LocalDate date;
-        private final OccurrenceKey key;
-        private DueOccurrence(RecurringRule rule, LocalDate date, OccurrenceKey key) {
-            this.rule = rule;
-            this.date = date;
-            this.key = key;
-        }
-        RecurringRule rule() { return rule; }
-        LocalDate date() { return date; }
-        OccurrenceKey key() { return key; }
-    }
+    private record OccurrenceKey(int ruleId, LocalDate date) { }
+
+    private record DueOccurrence(RecurringRule rule, LocalDate date, OccurrenceKey key) { }
 }

@@ -264,13 +264,33 @@ public class Main {
             for (Budget budget : finance.getBudgets()) {
                 if (budget.getYear() == month.getYear() && budget.getMonth() == month.getMonthValue()) {
                     String category = budget.getCategory();
-                    System.out.println(category + " spent "
-                            + finance.getMonthlyCategoryTotal(category, month) + " / " + budget.getLimit()
-                            + "; alerts=" + finance.getTriggeredBudgetAlerts(category, month));
+                    var alerts = finance.getTriggeredBudgetAlerts(category, month);
+                    var status = BudgetStatus.fromAlerts(alerts);
+                    var message = switch (status) {
+                        case WITHIN_BUDGET -> "Within budget";
+                        case WARNING -> "Warning threshold reached";
+                        case LIMIT_REACHED -> "Budget limit reached";
+                    };
+                    System.out.printf("""
+                            %s spent %s / %s; alerts=%s
+                              %s
+                            """, category, finance.getMonthlyCategoryTotal(category, month),
+                            budget.getLimit(), alerts, message);
                 }
             }
         } catch (java.time.DateTimeException | IllegalArgumentException failure) {
             System.out.println(failure.getMessage());
+        }
+    }
+
+    private enum BudgetStatus {
+        WITHIN_BUDGET, WARNING, LIMIT_REACHED;
+
+        private static BudgetStatus fromAlerts(java.util.List<Integer> alerts) {
+            if (alerts.contains(Constants.BUDGET_LIMIT_PERCENT)) {
+                return LIMIT_REACHED;
+            }
+            return alerts.contains(Constants.BUDGET_WARNING_PERCENT) ? WARNING : WITHIN_BUDGET;
         }
     }
 

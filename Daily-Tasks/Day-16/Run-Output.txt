@@ -1,0 +1,21 @@
+﻿Verified 2026-12-05 (IST)
+javac 21.0.12.1
+PASS: Java 21 compilation with --release 21
+
+Sequential (4552 ms)
+  North: 120.00
+  Central: unavailable
+  South: 95.50
+  Lowest price: 95.50
+ExecutorService + Callable (2020 ms)
+  North: 120.00
+  Central: unavailable
+  South: 95.50
+  Lowest price: 95.50
+CompletableFuture.allOf (2012 ms)
+  North: 120.00
+  Central: unavailable
+  South: 95.50
+  Lowest price: 95.50
+
+PASS: lab assertions

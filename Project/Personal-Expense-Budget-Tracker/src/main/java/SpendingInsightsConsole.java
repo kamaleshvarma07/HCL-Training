@@ -3,9 +3,12 @@ import java.math.RoundingMode;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.Executors;
 
 import com.hcltraining.model.Transaction;
 import com.hcltraining.service.SpendingInsights;
+import com.hcltraining.service.SpendingInsights.MonthlyReport;
 import com.hcltraining.service.SpendingInsights.MonthlyTotals;
 
 final class SpendingInsightsConsole {
@@ -14,11 +17,26 @@ final class SpendingInsightsConsole {
     private SpendingInsightsConsole() { }
 
     static void show(List<Transaction> ledger) {
-        Map<YearMonth, MonthlyTotals> months = SpendingInsights.monthlyTotals(ledger);
-        if (months.isEmpty()) {
+        if (ledger.isEmpty()) {
             System.out.println("No transactions to report.");
             return;
         }
+        MonthlyReport report;
+        try (var workers = Executors.newFixedThreadPool(2)) {
+            report = SpendingInsights.monthlyReportAsync(ledger, workers).join();
+        } catch (CompletionException failure) {
+            var cause = failure.getCause() == null ? failure : failure.getCause();
+            if (cause instanceof Error error) {
+                throw error;
+            }
+            System.err.println("Unable to generate spending insights (" + cause.getClass().getSimpleName() + ").");
+            return;
+        }
+        showReport(report);
+    }
+
+    private static void showReport(MonthlyReport report) {
+        Map<YearMonth, MonthlyTotals> months = report.monthlyTotals();
         BigDecimal peak = months.values().stream()
                 .collect(java.util.stream.Collectors.reducing(BigDecimal.ZERO,
                         MonthlyTotals::expenses, BigDecimal::max));
@@ -30,17 +48,19 @@ final class SpendingInsightsConsole {
                     bar(month.expenses(), peak));
         }
         for (var entry : months.entrySet()) {
-            showCategories(ledger, entry.getKey(), entry.getValue().expenses());
+            Map<String, BigDecimal> categories = report.categoryTotalsByMonth()
+                    .getOrDefault(entry.getKey(), Map.of());
+            showCategories(entry.getKey(), entry.getValue().expenses(), categories);
         }
     }
 
-    private static void showCategories(List<Transaction> ledger, YearMonth month, BigDecimal total) {
+    private static void showCategories(YearMonth month, BigDecimal total, Map<String, BigDecimal> categories) {
         System.out.println("Category split for " + month);
         if (total.signum() == 0) {
             System.out.println("  No expenses.");
             return;
         }
-        SpendingInsights.categoryTotals(ledger, month).forEach((category, amount) -> {
+        categories.forEach((category, amount) -> {
             BigDecimal percent = amount.movePointRight(2).divide(total, 2, RoundingMode.HALF_UP);
             System.out.printf("  %s %s (%s%%) %s%n", category, amount.toPlainString(),
                     percent.toPlainString(), bar(amount, total));

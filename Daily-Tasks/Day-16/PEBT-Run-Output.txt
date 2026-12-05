@@ -1,0 +1,37 @@
+﻿Verified 2026-12-05 (IST)
+javac 21.0.12.1
+PASS: Java 21 compilation of all PEBT application and harness sources with --release 21
+
+AsyncSpendingInsightsHarness
+PASS: independent tasks, one ledger snapshot, both results required, and exact synchronous parity for months, categories, and income-only months
+PASS: monthly and category calculations overlap on two worker threads
+PASS: empty ledger with a real executor
+PASS: category failure retains the cause and console reports it without partial charts
+
+BusinessRulesHarness
+PASS: invalid amounts, insufficient funds, and menu recovery
+
+CollectionsIntegrationHarness
+PASS: FR1 account creation, FR2 transaction CRUD, FR3 balances, IDs, and menu recovery
+
+Day8BudgetIntegrationHarness
+PASS: recurring occurrences, month-end dates, monthly category totals, and exact 80%/100% alerts
+
+GenericsRepositoryHarness
+PASS: generic CRUD operations
+PASS: valid CSV seeds loaded
+PASS: invalid CSV rejected without partial data
+
+ImportInsightsHarness
+PASS: atomic FR7 import, BigDecimal FR8 reports, and multiple recurring rule IDs
+
+OptionalConsoleHarness
+PASS: Optional lookup, missing/invalid IDs, EOF, cancellation, date recovery, and empty charts
+
+PASS: Main CSV import and spending insights (options 7 and 8)
+2026-01 income=100.00 expenses=8.00 ####################
+2026-02 income=0 expenses=2.00 #####
+Category split for 2026-01
+  food 8.00 (100.00%) ####################
+Category split for 2026-02
+  transit 2.00 (100.00%) ####################

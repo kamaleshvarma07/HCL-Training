@@ -1,0 +1,21 @@
+﻿Verified 2026-12-05 (IST)
+javac 21.0.12.1
+PASS: Java 21 compilation with --release 21
+
+Circle area: 12.57
+Rectangle area: 12.00
+Triangle area: 12.00
+Subject: Your invoice
+
+Hello Asha,
+Your invoice total is 95.50.
+Thank you.
+
+Caught expected UnsupportedOperationException
+Caught expected IllegalArgumentException (Customer name is required.)
+Caught expected IllegalArgumentException (Dimensions must be finite and positive.)
+Caught expected IllegalArgumentException (Dimensions must be finite and positive.)
+Caught expected IllegalArgumentException (Dimensions must be finite and positive.)
+Caught expected IllegalArgumentException (Dimensions must be finite and positive.)
+
+PASS: lab assertions
