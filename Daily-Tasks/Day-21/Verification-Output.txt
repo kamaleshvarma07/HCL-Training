@@ -1,0 +1,313 @@
+mysql_version	port
+8.0.46	33319
+Fresh schemas: hcl_employees_a1322f86b7, hcl_shop_a1322f86b7, hcl_pebt_a1322f86b7
+>>> Daily-Tasks/Day-19/employees.sql
+10	Farah Khan	5	60000.00	2025-10-15	900.00	1
+11	Gauri Menon	1	62500.00	2026-11-15	940.00	1
+12	Hari Gupta	2	65000.00	2023-12-15	NULL	1
+13	Ina Roy	3	67500.00	2024-01-15	1020.00	1
+14	Jai Kapoor	4	70000.00	2025-02-15	1060.00	0
+15	Kavya Pillai	5	72500.00	2026-03-15	1100.00	1
+16	Leena Bose	1	75000.00	2023-04-15	NULL	1
+1	Aarav Mehta	1	37500.00	2024-01-15	540.00	1
+2	Aditi Rao	2	40000.00	2025-02-15	580.00	1
+3	Akash Patel	3	42500.00	2026-03-15	620.00	1
+4	Ananya Sen	4	45000.00	2023-04-15	NULL	1
+5	Arjun Nair	5	47500.00	2024-05-15	700.00	1
+6	Asha Iyer	1	50000.00	2025-06-15	740.00	1
+1	Aarav Mehta	1	37500.00	2024-01-15	540.00	1
+2	Aditi Rao	2	40000.00	2025-02-15	580.00	1
+6	Asha Iyer	1	50000.00	2025-06-15	740.00	1
+7	Bina Das	2	52500.00	2026-07-15	780.00	0
+11	Gauri Menon	1	62500.00	2026-11-15	940.00	1
+12	Hari Gupta	2	65000.00	2023-12-15	NULL	1
+16	Leena Bose	1	75000.00	2023-04-15	NULL	1
+17	Manav Sethi	2	77500.00	2024-05-15	1180.00	1
+21	Ravi Sinha	1	87500.00	2024-09-15	1340.00	0
+22	Sara Ali	2	90000.00	2025-10-15	1380.00	1
+26	Yash Sood	1	100000.00	2025-02-15	1540.00	1
+27	Zoya Sheikh	2	102500.00	2026-03-15	1580.00	1
+4	Ananya Sen	4	45000.00	2023-04-15	NULL	1
+8	Chirag Shah	3	55000.00	2023-08-15	NULL	1
+12	Hari Gupta	2	65000.00	2023-12-15	NULL	1
+16	Leena Bose	1	75000.00	2023-04-15	NULL	1
+20	Priya Bhat	5	85000.00	2023-08-15	NULL	1
+24	Uma Jain	4	95000.00	2023-12-15	NULL	1
+28	Ishaan Malik	3	105000.00	2023-04-15	NULL	0
+3	Akash Patel	3	42500.00	2026-03-15	620.00	1
+13	Ina Roy	3	67500.00	2024-01-15	1020.00	1
+18	Neha Reddy	3	80000.00	2025-06-15	1220.00	1
+23	Tara Gill	3	92500.00	2026-11-15	1420.00	1
+30	Mira Thomas	5	110000.00	2025-06-15	1700.00	1
+29	Rhea Verma	4	107500.00	2024-05-15	1660.00	1
+28	Ishaan Malik	3	105000.00	2023-04-15	NULL	0
+2	Aditi Rao	2	40000.00	2025-02-15	580.00	1
+14	Jai Kapoor	4	70000.00	2025-02-15	1060.00	0
+26	Yash Sood	1	100000.00	2025-02-15	1540.00	1
+6	Asha Iyer	1	50000.00	2025-06-15	740.00	1
+18	Neha Reddy	3	80000.00	2025-06-15	1220.00	1
+30	Mira Thomas	5	110000.00	2025-06-15	1700.00	1
+10	Farah Khan	5	60000.00	2025-10-15	900.00	1
+22	Sara Ali	2	90000.00	2025-10-15	1380.00	1
+7	Bina Das	2	52500.00	2026-07-15	780.00	0
+14	Jai Kapoor	4	70000.00	2025-02-15	1060.00	0
+21	Ravi Sinha	1	87500.00	2024-09-15	1340.00	0
+28	Ishaan Malik	3	105000.00	2023-04-15	NULL	0
+1	Aarav Mehta	1	37500.00	2024-01-15	540.00	1
+2	Aditi Rao	2	40000.00	2025-02-15	580.00	1
+3	Akash Patel	3	42500.00	2026-03-15	620.00	1
+1	Aarav Mehta	1	37500.00	2024-01-15	540.00	1
+2	Aditi Rao	2	40000.00	2025-02-15	580.00	1
+3	Akash Patel	3	42500.00	2026-03-15	620.00	1
+4	Ananya Sen	4	45000.00	2023-04-15	NULL	1
+30	Mira Thomas	5	110000.00	2025-06-15	1700.00	1
+29	Rhea Verma	4	107500.00	2024-05-15	1660.00	1
+27	Zoya Sheikh	2	102500.00	2026-03-15	1580.00	1
+26	Yash Sood	1	100000.00	2025-02-15	1540.00	1
+25	Varun Dutt	5	97500.00	2024-01-15	1500.00	1
+24	Uma Jain	4	95000.00	2023-12-15	NULL	1
+23	Tara Gill	3	92500.00	2026-11-15	1420.00	1
+22	Sara Ali	2	90000.00	2025-10-15	1380.00	1
+8	Chirag Shah	3	55000.00	2023-08-15	NULL	1
+1	38000.00
+1	37500.00
+30	110000.00
+PASS Employee Q01 (7 rows)
+PASS Employee Q02 (6 rows)
+PASS Employee Q03 (12 rows)
+PASS Employee Q04 (7 rows)
+PASS Employee Q05 (4 rows)
+PASS Employee Q06 (3 rows)
+PASS Employee Q07 (8 rows)
+PASS Employee Q08 (4 rows)
+PASS Employee Q09 (3 rows)
+PASS Employee Q10 (4 rows)
+PASS Employee Q11 (8 rows)
+PASS Employee Q12 (1 rows)
+PASS Employee update/delete rollback (3 rows)
+PASS Employee count (1 rows)
+>>> Project/Personal-Expense-Budget-Tracker/sql/schema.sql
+>>> Project/Personal-Expense-Budget-Tracker/sql/seed.sql
+PASS PEBT seed counts (11 tables) (11 rows)
+PASS Day 18 foreign keys (1 rows)
+>>> Project/Personal-Expense-Budget-Tracker/sql/queries.sql
+990019	18.00
+990019	19.00
+0
+0
+99.00
+20.00
+24	25.00	2026-02-10	Groceries
+23	20.00	2026-02-17	Bus pass top-up
+PASS PEBT CRUD and rollback (8 rows)
+>>> Daily-Tasks/Day-20/ecommerce.sql
+>>> Daily-Tasks/Day-20/joins.sql
+4	Dia
+1	Kitchen	130.00
+2	Office	180.00
+3	Garden	0.00
+Office	45.00
+Felix	Eva
+Gia	Eva
+Hamid	Felix
+NULL	NULL	3	Spare Supply
+1	Pan	1	North Supply
+2	Mug	1	North Supply
+3	Lamp	2	Bright Trade
+4	Notebook	NULL	NULL
+5	Gloves	NULL	NULL
+Anika	2	2
+Ben	1	1
+Chen	1	1
+Dia	0	1
+1	120.00
+2	40.00
+3	130.00
+Mug	4
+Notebook	6
+North Supply	2
+Bright Trade	1
+Spare Supply	0
+77.50
+PASS All 10 e-commerce reports (27 rows)
+>>> Project/Personal-Expense-Budget-Tracker/sql/reports.sql
+groceries	25.00
+transport	120.00
+2026-01	0.00	45.00
+2026-02	2750.00	145.00
+groceries	50.00	25.00	50.00
+transport	100.00	120.00	120.00
+utilities	200.00	0.00	0.00
+1	Everyday bank	190.00	4660.00
+21	Emergency savings	0.00	500.00
+transport	100.00	120.00	20.00
+PASS All five PEBT reports (10 rows)
+>>> Daily-Tasks/Day-21/constraints.sql
+phase
+SHOP BEFORE COMPOSITE INDEX
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	shop_order	NULL	ref	fk_order_customer	fk_order_customer	4	const	2	25.00	Using where; Using filesort
+phase
+SHOP AFTER COMPOSITE INDEX
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	shop_order	NULL	range	ix_order_customer_date	ix_order_customer_date	7	NULL	2	100.00	Using where; Using index
+order_id	customer_id	order_date	order_total
+1	1	2026-02-01	120.00
+2	1	2026-02-06	40.00
+3	2	2026-02-06	130.00
+4	3	2026-03-02	20.00
+>>> Project/Personal-Expense-Budget-Tracker/sql/constraints.sql
+phase
+PEBT BEFORE REPORT INDEXES
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	txn	NULL	ref	fk_txn_account	fk_txn_account	4	const	5	11.11	Using where; Using filesort
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	budget	NULL	ref	uq_budget_scope	uq_budget_scope	4	const	3	10.00	Using index condition
+phase
+PEBT AFTER REPORT INDEXES
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	txn	NULL	range	ix_txn_account_date	ix_txn_account_date	7	NULL	4	100.00	Using index condition
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	budget	NULL	ref	uq_budget_scope,ix_budget_household_month	uq_budget_scope	4	const	3	10.00	Using index condition
+category_key	limit_amount	spent	current_threshold
+groceries	50.00	25.00	0
+transport	100.00	120.00	100
+utilities	200.00	0.00	0
+>>> Daily-Tasks/Day-21/cascade.sql
+1
+1	1
+0	0
+990021	NULL
+0
+PASS Default date, cascade, SET NULL, and rollback (5 rows)
+ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`hcl_shop_a1322f86b7`.`shop_order`, CONSTRAINT `fk_order_customer` FOREIGN KEY (`customer_id`) REFERENCES `customer` (`customer_id`) ON DELETE RESTRICT)
+PASS RESTRICT on customer delete
+PASS customer_pk (MySQL 1062)
+PASS customer_customer_id_required (MySQL 1048)
+PASS customer_customer_name_required (MySQL 1048)
+PASS customer_email_required (MySQL 1048)
+PASS uq_customer_email (MySQL 1062)
+PASS product_category_pk (MySQL 1062)
+PASS product_category_category_id_required (MySQL 1048)
+PASS product_category_category_name_required (MySQL 1048)
+PASS supplier_pk (MySQL 1062)
+PASS supplier_supplier_id_required (MySQL 1048)
+PASS supplier_supplier_name_required (MySQL 1048)
+PASS product_pk (MySQL 1062)
+PASS product_product_id_required (MySQL 1048)
+PASS product_product_name_required (MySQL 1048)
+PASS product_category_id_required (MySQL 1048)
+PASS fk_product_category (MySQL 1452)
+PASS fk_product_supplier (MySQL 1452)
+PASS shop_order_pk (MySQL 1062)
+PASS shop_order_order_id_required (MySQL 1048)
+PASS shop_order_customer_id_required (MySQL 1048)
+PASS shop_order_order_date_required (MySQL 1048)
+PASS fk_order_customer (MySQL 1452)
+PASS order_line_pk (MySQL 1062)
+PASS order_line_order_id_required (MySQL 1048)
+PASS order_line_product_id_required (MySQL 1048)
+PASS order_line_quantity_required (MySQL 1048)
+PASS order_line_unit_price_required (MySQL 1048)
+PASS fk_line_order (MySQL 1452)
+PASS fk_line_product (MySQL 1452)
+PASS ck_line_quantity (MySQL 3819)
+PASS ck_line_price (MySQL 3819)
+PASS staff_pk (MySQL 1062)
+PASS staff_staff_id_required (MySQL 1048)
+PASS staff_staff_name_required (MySQL 1048)
+PASS fk_staff_manager (MySQL 1452)
+PASS hcl_shop_a1322f86b7 rejected all 35 invalid inserts
+PASS app_user_pk (MySQL 1062)
+PASS app_user_email_required (MySQL 1048)
+PASS app_user_display_name_required (MySQL 1048)
+PASS ck_user_email (MySQL 3819)
+PASS ck_user_name (MySQL 3819)
+PASS uq_user_email (MySQL 1062)
+PASS household_pk (MySQL 1062)
+PASS household_display_name_required (MySQL 1048)
+PASS ck_household_name (MySQL 3819)
+PASS household_member_pk (MySQL 1062)
+PASS household_member_household_id_required (MySQL 1048)
+PASS household_member_user_id_required (MySQL 1048)
+PASS household_member_member_role_required (MySQL 1048)
+PASS household_member_invitation_status_required (MySQL 1048)
+PASS fk_member_household (MySQL 1452)
+PASS fk_member_user (MySQL 1452)
+PASS ck_member_role (MySQL 3819)
+PASS ck_invitation (MySQL 3819)
+PASS account_pk (MySQL 1062)
+PASS account_household_id_required (MySQL 1048)
+PASS account_account_name_required (MySQL 1048)
+PASS account_account_type_required (MySQL 1048)
+PASS account_opening_balance_required (MySQL 1048)
+PASS fk_account_household (MySQL 1452)
+PASS ck_account_name (MySQL 3819)
+PASS ck_account_type (MySQL 3819)
+PASS ck_opening_balance (MySQL 3819)
+PASS category_pk (MySQL 1062)
+PASS category_category_key_required (MySQL 1048)
+PASS ck_category_key (MySQL 3819)
+PASS uq_category_key (MySQL 1062)
+PASS tag_pk (MySQL 1062)
+PASS tag_household_id_required (MySQL 1048)
+PASS tag_tag_name_required (MySQL 1048)
+PASS fk_tag_household (MySQL 1452)
+PASS ck_tag_name (MySQL 3819)
+PASS uq_household_tag (MySQL 1062)
+PASS recurring_rule_pk (MySQL 1062)
+PASS recurring_rule_account_id_required (MySQL 1048)
+PASS recurring_rule_category_id_required (MySQL 1048)
+PASS recurring_rule_txn_type_required (MySQL 1048)
+PASS recurring_rule_amount_required (MySQL 1048)
+PASS recurring_rule_first_due_date_required (MySQL 1048)
+PASS recurring_rule_day_of_month_required (MySQL 1048)
+PASS recurring_rule_description_required (MySQL 1048)
+PASS fk_rule_account (MySQL 1452)
+PASS fk_rule_category (MySQL 1452)
+PASS ck_rule_type (MySQL 3819)
+PASS ck_rule_amount (MySQL 3819)
+PASS ck_rule_day (MySQL 3819)
+PASS ck_rule_description (MySQL 3819)
+PASS txn_pk (MySQL 1062)
+PASS txn_account_id_required (MySQL 1048)
+PASS txn_category_id_required (MySQL 1048)
+PASS txn_txn_type_required (MySQL 1048)
+PASS txn_amount_required (MySQL 1048)
+PASS txn_txn_date_required (MySQL 1048)
+PASS txn_description_required (MySQL 1048)
+PASS fk_txn_account (MySQL 1452)
+PASS fk_txn_category (MySQL 1452)
+PASS fk_txn_rule (MySQL 1452)
+PASS ck_txn_type (MySQL 3819)
+PASS ck_txn_amount (MySQL 3819)
+PASS ck_txn_occurrence (MySQL 3819)
+PASS uq_rule_occurrence (MySQL 1062)
+PASS ck_txn_occurrence_missing_date (MySQL 3819)
+PASS txn_tag_pk (MySQL 1062)
+PASS txn_tag_txn_id_required (MySQL 1048)
+PASS txn_tag_tag_id_required (MySQL 1048)
+PASS fk_txn_tag_txn (MySQL 1452)
+PASS fk_txn_tag_tag (MySQL 1452)
+PASS budget_pk (MySQL 1062)
+PASS budget_household_id_required (MySQL 1048)
+PASS budget_category_id_required (MySQL 1048)
+PASS budget_budget_month_required (MySQL 1048)
+PASS budget_limit_amount_required (MySQL 1048)
+PASS fk_budget_household (MySQL 1452)
+PASS fk_budget_category (MySQL 1452)
+PASS ck_budget_month (MySQL 3819)
+PASS ck_budget_limit (MySQL 3819)
+PASS uq_budget_scope (MySQL 1062)
+PASS alert_pk (MySQL 1062)
+PASS alert_budget_id_required (MySQL 1048)
+PASS alert_threshold_percent_required (MySQL 1048)
+PASS alert_first_triggered_at_required (MySQL 1048)
+PASS fk_alert_budget (MySQL 1452)
+PASS ck_threshold (MySQL 3819)
+PASS hcl_pebt_a1322f86b7 rejected all 87 invalid inserts
+PASS PEBT index definitions (2 rows)
+PASS Shop reporting view (4 rows)
+PASS PEBT threshold view (0, 80, 100) (4 rows)
+PASS PEBT counts after invalid inserts (11 rows)
+PASS all Day 19-21 checks
