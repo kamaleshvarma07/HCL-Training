@@ -1,0 +1,86 @@
+8.0.46	33322
+after commit	1	70.00
+after commit	2	80.00
+CHECK rejected second write; entire transfer rolled back
+after forced rollback	1	70.00
+after forced rollback	2	80.00
+after savepoint rollback	1	60.00
+after savepoint rollback	2	90.00
+PASS bank commit, full rollback and savepoint
+70.00
+80.00
+PASS lost update and locking read
+MySQL Session A
+mysql> SELECT CONNECTION_ID() AS session_a, @@transaction_isolation;
+25	REPEATABLE-READ
+
+mysql> START TRANSACTION;
+SELECT balance FROM bank_account WHERE account_id = 3;
+100.00
+
+mysql> UPDATE bank_account SET balance = 110.00 WHERE account_id = 3;
+COMMIT;
+
+mysql> SELECT balance AS lost_update FROM bank_account WHERE account_id = 3;
+120.00
+
+mysql> START TRANSACTION;
+SELECT balance FROM bank_account WHERE account_id = 4 FOR UPDATE;
+100.00
+
+mysql> UPDATE bank_account SET balance = 110.00 WHERE account_id = 4;
+COMMIT;
+
+
+MySQL Session B
+mysql> SELECT CONNECTION_ID() AS session_b, @@transaction_isolation;
+26	REPEATABLE-READ
+
+mysql> START TRANSACTION;
+SELECT balance FROM bank_account WHERE account_id = 3;
+100.00
+
+mysql> UPDATE bank_account SET balance = 120.00 WHERE account_id = 3;
+COMMIT;
+
+mysql> START TRANSACTION;
+
+mysql> SELECT balance FROM bank_account WHERE account_id = 4 FOR UPDATE;
+[InnoDB lock wait verified while A held the row]
+110.00
+
+mysql> UPDATE bank_account SET balance = 130.00 WHERE account_id = 4;
+COMMIT;
+SELECT balance AS serialized_balance FROM bank_account WHERE account_id = 4;
+130.00
+PASS PEBT setup schema.sql
+PASS PEBT setup seed.sql
+PASS PEBT setup constraints.sql
+PASS PEBT setup transactions.sql
+PASS PEBT baseline
+5	4660.00
+23
+PASS accepted shared-member expense
+26	4600.00
+PASS expense and tag committed together
+60.00	1
+6	4600.00
+24
+ERROR 1644 (45000) at line 1: Tag unavailable for this household
+PASS post-insert failure preserved ledger, balance and tags
+0
+6	4600.00
+24
+ERROR 1644 (45000) at line 1: Account unavailable for this member
+ERROR 1644 (45000) at line 1: Account unavailable for this member
+ERROR 1644 (45000) at line 1: Expense amount must be positive
+PASS rejected membership and amount leave state unchanged
+6	4600.00
+24
+PASS concurrent expenses waited on the same account
+ERROR 1644 (45000) at line 1: Insufficient funds
+28	1600.00
+PASS exactly one concurrent posting and tag committed
+1
+7	1600.00
+25
