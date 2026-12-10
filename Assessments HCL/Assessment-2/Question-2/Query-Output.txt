@@ -1,0 +1,144 @@
+MySQL 8.0.46 on isolated localhost instance (port 33326)
+Fresh schema hcl_assessment2_q2_verified_3
+PASS schema.sql
+PASS seed.sql
+
+PASS query assertions for tasks 2-11 and 13
+Task 2: fixture counts
+10	5	15	15
+Task 3: department filter
+1	Asha	Computing
+2	Ben	Computing
+6	Farah	Computing
+10	Jai	Computing
+Task 4: inclusive fee range
+102	SQL Essentials	5000.00
+103	Java Streams	12000.00
+104	Analytics with SQL	20000.00
+Task 5: students taking multiple courses
+1	Asha	3
+2	Ben	3
+3	Charu	2
+4	Dev	2
+Task 6: all students and any enrollments
+1	Asha	1	Git Basics
+1	Asha	6	SQL Essentials
+1	Asha	10	Java Streams
+2	Ben	2	Git Basics
+2	Ben	7	SQL Essentials
+2	Ben	13	Analytics with SQL
+3	Charu	3	Git Basics
+3	Charu	11	Java Streams
+4	Dev	4	Git Basics
+4	Dev	14	Analytics with SQL
+5	Esha	5	Git Basics
+6	Farah	8	SQL Essentials
+7	Gita	9	SQL Essentials
+8	Hari	12	Java Streams
+9	Isha	15	Analytics with SQL
+10	Jai	NULL	NULL
+Task 7: course-wise enrollment counts
+101	Git Basics	5
+102	SQL Essentials	4
+103	Java Streams	3
+104	Analytics with SQL	3
+105	Advanced Java	0
+Task 8: courses with more than three enrollments
+101	Git Basics	5
+102	SQL Essentials	4
+Task 9: successful payment revenue
+93997.00
+Task 10: student-course payment view
+Asha	Git Basics	2026-02-01	SUCCESS
+Asha	Java Streams	2026-02-05	SUCCESS
+Asha	SQL Essentials	2026-02-03	SUCCESS
+Ben	Analytics with SQL	2026-02-06	SUCCESS
+Ben	Git Basics	2026-02-01	PENDING
+Ben	SQL Essentials	2026-02-03	SUCCESS
+Charu	Git Basics	2026-02-02	SUCCESS
+Charu	Java Streams	2026-02-05	SUCCESS
+Dev	Analytics with SQL	2026-02-07	FAILED
+Dev	Git Basics	2026-02-02	FAILED
+Esha	Git Basics	2026-02-02	SUCCESS
+Farah	SQL Essentials	2026-02-04	NO_PAYMENT
+Gita	SQL Essentials	2026-02-04	SUCCESS
+Hari	Java Streams	2026-02-06	UNPAID
+Isha	Analytics with SQL	2026-02-07	SUCCESS
+Task 11: indexed search and plan
+enrollment	1	ix_enrollment_student_date	1	student_id	A	1	NULL	NULL		BTREE			YES	NULL
+enrollment	1	ix_enrollment_student_date	2	enrollment_date	A	1	NULL	NULL		BTREE			YES	NULL
+1	SIMPLE	enrollment	NULL	range	ix_enrollment_student_date	ix_enrollment_student_date	7	NULL	3	100.00	Using where; Using index
+1	2026-02-01
+6	2026-02-03
+10	2026-02-05
+Task 13: enrollments without a successful payment
+2	Ben	2	Git Basics
+4	Dev	4	Git Basics
+4	Dev	14	Analytics with SQL
+6	Farah	8	SQL Essentials
+8	Hari	12	Java Streams
+
+PASS rejected duplicate course PK
+INSERT INTO course VALUES (101,'Duplicate','Tools',1.00);
+ERROR 1062 (23000) at line 1: Duplicate entry '101' for key 'course.PRIMARY'
+
+PASS rejected duplicate enrollment PK
+INSERT INTO enrollment VALUES (1,1,105,'2026-02-01','ENROLLED');
+ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'enrollment.PRIMARY'
+
+PASS rejected duplicate payment PK
+INSERT INTO payment VALUES (1,1,1.00,'2026-02-01','SUCCESS');
+ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'payment.PRIMARY'
+
+PASS rejected duplicate student PK
+INSERT INTO student VALUES (1,'Duplicate','Computing','other@example.com','2026-01-05');
+ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'student.PRIMARY'
+
+PASS rejected duplicate student email
+INSERT INTO student VALUES (99,'Duplicate','Computing','asha@example.com','2026-01-05');
+ERROR 1062 (23000) at line 1: Duplicate entry 'asha@example.com' for key 'student.uq_student_email'
+
+PASS rejected enrollment student FK
+INSERT INTO enrollment VALUES (99,999,101,'2026-02-01','ENROLLED');
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`hcl_assessment2_q2_verified_3`.`enrollment`, CONSTRAINT `fk_enrollment_student` FOREIGN KEY (`student_id`) REFERENCES `student` (`student_id`))
+
+PASS rejected enrollment course FK
+INSERT INTO enrollment VALUES (99,1,999,'2026-02-01','ENROLLED');
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`hcl_assessment2_q2_verified_3`.`enrollment`, CONSTRAINT `fk_enrollment_course` FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`))
+
+PASS rejected payment enrollment FK
+INSERT INTO payment VALUES (99,999,1.00,'2026-02-01','SUCCESS');
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`hcl_assessment2_q2_verified_3`.`payment`, CONSTRAINT `fk_payment_enrollment` FOREIGN KEY (`enrollment_id`) REFERENCES `enrollment` (`enrollment_id`))
+
+PASS rejected negative course fee
+INSERT INTO course VALUES (999,'Invalid','Tools',-0.01);
+ERROR 3819 (HY000) at line 1: Check constraint 'ck_course_fee' is violated.
+
+PASS rejected unknown enrollment status
+INSERT INTO enrollment VALUES (99,1,105,'2026-02-01','UNKNOWN');
+ERROR 3819 (HY000) at line 1: Check constraint 'ck_enrollment_status' is violated.
+
+PASS rejected zero payment amount
+INSERT INTO payment VALUES (99,1,0.00,'2026-02-01','SUCCESS');
+ERROR 3819 (HY000) at line 1: Check constraint 'ck_payment_amount' is violated.
+
+PASS rejected unknown payment status
+INSERT INTO payment VALUES (99,1,1.00,'2026-02-01','UNKNOWN');
+ERROR 3819 (HY000) at line 1: Check constraint 'ck_payment_status' is violated.
+
+PASS rejected inserts left baseline counts intact
+10	5	15	15
+
+PASS transactions.sql CRUD, COMMIT and ROLLBACK
+Task 12: committed enrollment and payment
+1001	ENROLLED	1001	SUCCESS
+Task 12: staged update and deletion
+1001	CANCELLED	NULL	NULL
+Task 12: restored after rollback
+1001	ENROLLED	1001	SUCCESS
+
+PASS final state from fresh MySQL connection (joined row, enrollment count, payment count, successful revenue)
+1001	ENROLLED	1001	20001.00	SUCCESS
+16
+16
+113998.00
