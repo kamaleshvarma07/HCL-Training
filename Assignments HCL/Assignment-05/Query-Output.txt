@@ -1,0 +1,88 @@
+MySQL 8.0.46, isolated instance on 127.0.0.1:33325
+Created fresh schema hcl_assignment_05_verified
+
+PASS all 11 output sections match known rows
+Fixture counts
+10	5	9
+Q3 WHERE
+1	Asha
+Q3 IN
+101	SQL Basics
+103	Web Basics
+105	Software Testing
+Q3 BETWEEN
+1	101	90.00
+1	102	82.50
+2	101	70.00
+4	102	77.50
+5	102	80.00
+8	104	88.00
+Q3 LIKE
+1	Asha
+10	Arun
+Q4 INNER JOIN
+1	Asha	SQL Basics	90.00
+1	Asha	Java Fundamentals	82.50
+2	Ben	SQL Basics	70.00
+3	Charu	SQL Basics	100.00
+4	Dev	Java Fundamentals	77.50
+5	Esha	Java Fundamentals	80.00
+6	Farah	Web Basics	0.00
+7	Gita	Web Basics	60.00
+8	Hari	Git Essentials	88.00
+Q4 LEFT JOIN
+1	Asha	SQL Basics	90.00
+1	Asha	Java Fundamentals	82.50
+2	Ben	SQL Basics	70.00
+3	Charu	SQL Basics	100.00
+4	Dev	Java Fundamentals	77.50
+5	Esha	Java Fundamentals	80.00
+6	Farah	Web Basics	0.00
+7	Gita	Web Basics	60.00
+8	Hari	Git Essentials	88.00
+9	Isha	NULL	NULL
+10	Arun	NULL	NULL
+Q5 course report
+101	SQL Basics	3	86.67
+102	Java Fundamentals	3	80.00
+103	Web Basics	2	30.00
+Q6 after COMMIT
+2	101	72.00
+9	104	84.00
+Q6 staged before ROLLBACK
+2	101	99.00
+10	105	91.00
+Q6 after ROLLBACK
+2	101	72.00
+9	104	84.00
+
+PASS committed values visible in a new connection; rolled-back row absent
+2	101	72.00
+9	104	84.00
+
+PASS rejected duplicate enrollment
+INSERT INTO enrollment VALUES (1,101,50.00);
+ERROR 1062 (23000) at line 1: Duplicate entry '1-101' for key 'enrollment.PRIMARY'
+
+PASS rejected unknown student
+INSERT INTO enrollment VALUES (99,101,50.00);
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`hcl_assignment_05_verified`.`enrollment`, CONSTRAINT `fk_enrollment_student` FOREIGN KEY (`student_id`) REFERENCES `student` (`student_id`))
+
+PASS rejected unknown course
+INSERT INTO enrollment VALUES (1,999,50.00);
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`hcl_assignment_05_verified`.`enrollment`, CONSTRAINT `fk_enrollment_course` FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`))
+
+PASS rejected negative marks
+INSERT INTO enrollment VALUES (1,105,-0.01);
+ERROR 3819 (HY000) at line 1: Check constraint 'ck_enrollment_marks' is violated.
+
+PASS rejected over-limit marks
+INSERT INTO enrollment VALUES (1,105,100.01);
+ERROR 3819 (HY000) at line 1: Check constraint 'ck_enrollment_marks' is violated.
+
+PASS rejected missing marks
+INSERT INTO enrollment VALUES (1,105,NULL);
+ERROR 1048 (23000) at line 1: Column 'marks' cannot be null
+
+PASS invalid writes left all 10 committed enrollments intact
+10
