@@ -1,4 +1,5 @@
 -- Synthetic fixture. Apply after schema.sql.
+USE hcl_assessment2;
 INSERT INTO student (student_id, student_name, department, email, admission_date) VALUES
     (1, 'Asha', 'Computing', 'asha@example.com', '2026-01-05'),
     (2, 'Ben', 'Computing', 'ben@example.com', '2026-01-05'),

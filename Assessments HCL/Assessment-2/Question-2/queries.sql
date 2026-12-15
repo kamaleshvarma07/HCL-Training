@@ -1,3 +1,4 @@
+USE hcl_assessment2;
 SELECT 'Task 2: fixture counts' AS section;
 SELECT (SELECT COUNT(*) FROM student) AS students,
        (SELECT COUNT(*) FROM course) AS courses,

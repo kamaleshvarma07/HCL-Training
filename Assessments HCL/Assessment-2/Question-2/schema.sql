@@ -1,4 +1,5 @@
 -- Run once in a new, empty MySQL 8.0.16+ schema.
+USE hcl_assessment2;
 CREATE TABLE student (
     student_id INT PRIMARY KEY,
     student_name VARCHAR(100) NOT NULL,
