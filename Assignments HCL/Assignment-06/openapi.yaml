@@ -1,0 +1,147 @@
+openapi: 3.0.3
+info:
+  title: Student records
+  version: '1.0'
+servers:
+  - url: http://127.0.0.1:18206
+paths:
+  /students:
+    get:
+      summary: List students
+      responses:
+        '200':
+          description: All students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Student'
+    post:
+      summary: Create a student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Input'
+      responses:
+        '201':
+          description: Student record
+          headers:
+            Location:
+              schema: {type: string, example: /students/1}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '400':
+          $ref: '#/components/responses/Invalid'
+  /students/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: integer, format: int64}
+    get:
+      summary: Read a student
+      responses:
+        '200':
+          description: Student record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '404':
+          $ref: '#/components/responses/Missing'
+    put:
+      summary: Replace a student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Input'
+      responses:
+        '200':
+          description: Student record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '404':
+          $ref: '#/components/responses/Missing'
+    patch:
+      summary: Partially update a student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Changes'
+      responses:
+        '200':
+          description: Student record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '404':
+          $ref: '#/components/responses/Missing'
+    delete:
+      summary: Delete a student
+      responses:
+        '204':
+          description: Deleted without a body
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '404':
+          $ref: '#/components/responses/Missing'
+components:
+  responses:
+    Invalid:
+      description: Invalid ID or JSON input
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Missing:
+      description: Student not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string}
+    Input:
+      type: object
+      additionalProperties: false
+      required: [name, email]
+      properties:
+        name: {type: string, pattern: '\S', example: Mia}
+        email: {type: string, format: email, example: mia@example.org}
+    Changes:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name: {type: string, pattern: '\S', example: Mia}
+        email: {type: string, format: email, example: mia@example.org}
+    Student:
+      type: object
+      additionalProperties: false
+      required: [id, name, email]
+      properties:
+        id: {type: integer, format: int64, example: 1}
+        name: {type: string, pattern: '\S', example: Mia}
+        email: {type: string, format: email, example: mia@example.org}
