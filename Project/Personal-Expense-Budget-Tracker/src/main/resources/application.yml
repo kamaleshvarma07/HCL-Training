@@ -1,0 +1,35 @@
+server:
+  address: 127.0.0.1
+  port: ${PEBT_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  datasource:
+    url: ${PEBT_DB_URL}
+    username: ${PEBT_DB_USER}
+    password: ${PEBT_DB_PASSWORD}
+  sql:
+    init:
+      mode: never
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+pebt:
+  jwt-secret: ${PEBT_JWT_SECRET}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

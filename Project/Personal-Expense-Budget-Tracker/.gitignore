@@ -1,0 +1,16 @@
+# Project-local tools and private development configuration
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.p12
+*.jks
+application-local.*
+/config/
