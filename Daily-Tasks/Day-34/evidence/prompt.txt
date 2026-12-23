@@ -1,0 +1,1 @@
+Generate a complete beginner-friendly Java 21 Spring Boot 3 CRUD REST module for library members (id, name, email) using Spring Data JPA. Include the entity, repository, DTOs, service and controller in package com.hcltraining. Return only Java code blocks with filenames. Do not use tools, inspect files or edit the workspace.
