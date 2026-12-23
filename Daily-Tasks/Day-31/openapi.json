@@ -1,0 +1,691 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Books API",
+    "description": "Create a book first, then use its id and authorId in the other requests.",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18231",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/books/{id}": {
+      "get": {
+        "tags": [
+          "book-controller"
+        ],
+        "summary": "Read a book",
+        "description": "Use the book ID returned by POST /books.",
+        "operationId": "get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requested book",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                },
+                "example": {
+                  "authorId": 1,
+                  "isbn": "9780306406157",
+                  "author": "Sam",
+                  "id": 1,
+                  "title": "River"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<book><id>1</id><title>River</title><author>Sam</author><authorId>1</authorId><isbn>9780306406157</isbn></book>"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "instance": "/books/abc",
+                  "detail": "Check the fields listed in errors.",
+                  "errors": [
+                    {
+                      "message": "must be a whole number",
+                      "field": "id"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown ID",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "instance": "/books/999",
+                  "detail": "Resource not found."
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Request JSON or XML in Accept."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "book-controller"
+        ],
+        "summary": "Replace a book",
+        "description": "Send both title and author. Omitting ISBN clears it.",
+        "operationId": "replace",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookRequest"
+              },
+              "example": {
+                "title": "River",
+                "author": "Sam",
+                "isbn": "9780306406157"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Replaced book",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                },
+                "example": {
+                  "authorId": 1,
+                  "isbn": "9780306406157",
+                  "author": "Sam",
+                  "id": 1,
+                  "title": "River"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<book><id>1</id><title>River</title><author>Sam</author><authorId>1</authorId><isbn>9780306406157</isbn></book>"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "instance": "/books/1",
+                  "detail": "Check the fields listed in errors.",
+                  "errors": [
+                    {
+                      "message": "must not be blank",
+                      "field": "title"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown ID",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "instance": "/books/999",
+                  "detail": "Resource not found."
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Request JSON or XML in Accept."
+          },
+          "415": {
+            "description": "Use Content-Type application/json."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "book-controller"
+        ],
+        "summary": "Delete a book",
+        "description": "Remove the book by ID. A second deletion returns 404.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Book deleted. No response body."
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "instance": "/books/abc",
+                  "detail": "Check the fields listed in errors.",
+                  "errors": [
+                    {
+                      "message": "must be a whole number",
+                      "field": "id"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown ID",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "instance": "/books/999",
+                  "detail": "Resource not found."
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Request JSON or XML in Accept."
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "book-controller"
+        ],
+        "summary": "Edit selected fields",
+        "description": "Provide at least one of title, author or isbn. Omitted fields stay unchanged.",
+        "operationId": "patch",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "minProperties": 1,
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "author": {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  "isbn": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "title": "Sea"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Updated book",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                },
+                "example": {
+                  "authorId": 1,
+                  "isbn": "9780306406157",
+                  "author": "Sam",
+                  "id": 1,
+                  "title": "Sea"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<book><id>1</id><title>Sea</title><author>Sam</author><authorId>1</authorId><isbn>9780306406157</isbn></book>"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "instance": "/books/1",
+                  "detail": "Check the fields listed in errors.",
+                  "errors": [
+                    {
+                      "message": "must not be blank",
+                      "field": "title"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown ID",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "instance": "/books/999",
+                  "detail": "Resource not found."
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Request JSON or XML in Accept."
+          },
+          "415": {
+            "description": "Use Content-Type application/json."
+          }
+        }
+      }
+    },
+    "/books": {
+      "get": {
+        "tags": [
+          "book-controller"
+        ],
+        "summary": "Search books",
+        "description": "Filter by title and author using case-insensitive partial matches. Omit both to list all.",
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "title",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": "riv"
+          },
+          {
+            "name": "author",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            },
+            "example": "sam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching books or an empty list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookResponse"
+                  }
+                },
+                "example": [
+                  {
+                    "authorId": 1,
+                    "isbn": "9780306406157",
+                    "author": "Sam",
+                    "id": 1,
+                    "title": "River"
+                  }
+                ]
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<books><book><id>1</id><title>River</title><author>Sam</author><authorId>1</authorId><isbn>9780306406157</isbn></book></books>"
+              }
+            }
+          },
+          "406": {
+            "description": "Request JSON or XML in Accept."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "book-controller"
+        ],
+        "summary": "Create a book",
+        "description": "Supply a nonblank title and author. The server assigns book and author IDs.",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookRequest"
+              },
+              "example": {
+                "title": "River",
+                "author": "Sam",
+                "isbn": "9780306406157"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created book with its URL in the Location header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                },
+                "example": {
+                  "authorId": 1,
+                  "isbn": "9780306406157",
+                  "author": "Sam",
+                  "id": 1,
+                  "title": "River"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<book><id>1</id><title>River</title><author>Sam</author><authorId>1</authorId><isbn>9780306406157</isbn></book>"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "instance": "/books",
+                  "detail": "Check the fields listed in errors.",
+                  "errors": [
+                    {
+                      "message": "must not be blank",
+                      "field": "title"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Request JSON or XML in Accept."
+          },
+          "415": {
+            "description": "Use Content-Type application/json."
+          }
+        }
+      }
+    },
+    "/authors/{id}/books": {
+      "get": {
+        "tags": [
+          "book-controller"
+        ],
+        "summary": "List books by author",
+        "description": "Use authorId from a book response. Known authors can have an empty list.",
+        "operationId": "byAuthor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Books belonging to this author",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookResponse"
+                  }
+                },
+                "example": [
+                  {
+                    "authorId": 1,
+                    "isbn": "9780306406157",
+                    "author": "Sam",
+                    "id": 1,
+                    "title": "River"
+                  }
+                ]
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<books><book><id>1</id><title>River</title><author>Sam</author><authorId>1</authorId><isbn>9780306406157</isbn></book></books>"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "instance": "/authors/abc/books",
+                  "detail": "Check the fields listed in errors.",
+                  "errors": [
+                    {
+                      "message": "must be a whole number",
+                      "field": "id"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown ID",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "instance": "/authors/999/books",
+                  "detail": "Resource not found."
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Request JSON or XML in Accept."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BookRequest": {
+        "required": [
+          "author",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string",
+            "example": "River"
+          },
+          "author": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "example": "Sam"
+          },
+          "isbn": {
+            "type": "string",
+            "description": "Optional ISBN-10 or ISBN-13",
+            "nullable": true,
+            "example": "9780306406157"
+          }
+        }
+      },
+      "BookResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "authorId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "isbn": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      }
+    }
+  }
+}
