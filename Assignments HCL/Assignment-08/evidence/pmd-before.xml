@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.7.0" timestamp="2026-12-28T12:13:46.569">
+<file name="src\test\java\com\hcltraining\assignment8\StudentServiceTest.java">
+<violation beginline="1" endline="58" begincolumn="1" endcolumn="3" rule="TooManyStaticImports" ruleset="Code Style" package="com.hcltraining.assignment8" class="StudentServiceTest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#toomanystaticimports" priority="3">
+Too many static imports may lead to messy code
+</violation>
+</file>
+</pmd>
+
