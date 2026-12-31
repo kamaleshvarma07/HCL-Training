@@ -1,0 +1,9 @@
+INFO requestId=none demo.Application - Application ready
+WARN requestId=b1d11ea0-f7ca-4d4e-aa15-e89658faaeda demo.StockController - Invalid stock quantity
+WARN requestId=99f9ad89-f6f0-4ee5-a35e-1190c392856c demo.StockController - Invalid stock quantity
+WARN requestId=aa46cc13-9f0b-48ec-8901-11280ed73877 demo.StockController - Invalid stock quantity
+ERROR requestId=7221a1ec-7d9c-4e99-a4fb-a7acf34bb9ac demo.StockController - Stock lookup failed
+INFO requestId=a5880f97-a7a7-4133-8adb-919fda3afcaf demo.StockController - Stock checked
+INFO requestId=e08a9b3a-5c8b-480f-80d8-1252521255a0 demo.StockController - Stock checked
+INFO requestId=95f09947-cb2b-4d0b-a39a-b644a569dc01 demo.StockController - Stock checked
+INFO requestId=f0e87c92-3c89-4728-a874-f53904ee96ff demo.StockController - Stock checked
